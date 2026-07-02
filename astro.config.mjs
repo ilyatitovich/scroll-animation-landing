@@ -30,11 +30,11 @@ export default defineConfig({
   },
 
   integrations: [sitemap()],
-  site: 'https://temp-vodka.vercel.app',
+  site: 'https://scroll-animation-landing-psi.vercel.app/',
   security: {
     allowedDomains: [
       {
-        hostname: 'temp-vodka.vercel.app',
+        hostname: 'scroll-animation-landing-psi.vercel.app',
         protocol: 'https'
       }
     ]
