@@ -1,0 +1,29 @@
+---
+type Props = {
+  playbackId: string
+  poster: string
+}
+
+const { playbackId, poster } = Astro.props
+---
+
+<script>
+  import '@mux/mux-player'
+</script>
+
+<mux-video
+  style="--media-object-fit: cover"
+  class="absolute top-0 left-0 h-full w-full bg-black"
+  playback-id={playbackId}
+  poster={poster}
+  loop="true"
+  muted="true"
+  playsinline="true"
+  disablepictureinpicture="true"
+  disableRemotePlayback="true"
+  preload="metadata"
+  disable-tracking="true"
+  disable-cookies="true"
+  min-resolution="1080p"
+>
+</mux-video>

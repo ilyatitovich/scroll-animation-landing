@@ -1,0 +1,38 @@
+---
+import './video-modal.css'
+import Cta from '../Cta/Cta.astro'
+---
+
+<script>
+  import './video-modal'
+</script>
+
+<c-video-modal
+  data-lenis-prevent="true"
+  data-modal-name="hero-video"
+  class="c-video-modal modal"
+>
+  <div class="c-video-modal_container modal_container" data-hero-video-target>
+    <div class="c-video-modal_inner modal_inner">
+      <div class="c-video-modal_slot" data-modal-slot></div>
+      <template>
+        <mux-player
+          data-video-player="true"
+          class="c-video-modal_player"
+          default-hidden-captions="true"></mux-player>
+      </template>
+      <Cta
+        className="c-cta -variant-filled c-video-modal_close [--cta-width:auto]"
+      >
+        <button
+          data-component="cta"
+          data-external="false"
+          class="c-cta-inner"
+          data-hero-video-toggler
+        >
+          <span class="c-cta-content">CLOSE</span>
+        </button>
+      </Cta>
+    </div>
+  </div>
+</c-video-modal>

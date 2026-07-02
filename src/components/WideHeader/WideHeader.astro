@@ -1,0 +1,64 @@
+---
+import Link from '../Link.astro'
+import Logo from '../Logo/Logo.astro'
+import { navigation } from '../../data/cms/nav'
+import { Cta } from '@/components'
+
+type Props = {
+  theme: 'light' | 'dark'
+}
+
+const { theme } = Astro.props
+---
+
+<script>
+  import './wide-header'
+</script>
+
+<c-wide-header
+  id="wide-header"
+  class:list={[
+    'header-handler h-max-content fixed top-0 left-0 z-header w-full pt-fluid-md max-md:transform-[translateY(-100px)!important] max-md:opacity-0 max-md:hidden c-wide-header',
+    theme
+  ]}
+>
+  <header aria-hidden="false" class="grid-container relative h-full w-full">
+    <nav class="relative col-span-full flex w-full items-start justify-between">
+      <ul class="mono-xs col-span-6 flex items-center gap-fluid-lg">
+        {
+          navigation.slice(0, 3).map(link => (
+            <li class="text-theme">
+              <Link link={link} />
+            </li>
+          ))
+        }
+      </ul>
+      <Cta className="c-cta -variant-text text-theme">
+        <a
+          data-component="cta"
+          data-external="false"
+          href="/"
+          class="c-cta-inner"
+          data-scroll="true"
+          data-scroll-to="true"
+        >
+          <span class="c-cta-content">
+            <Logo
+              aria-label="Aupale Logo"
+              className="c-logo -logotype-visible pointer-events-auto fixed top-fluid-md left-1/2 -translate-x-1/2 transform"
+            />
+          </span>
+        </a>
+      </Cta>
+      <ul class="mono-xs col-span-6 flex items-center justify-end gap-fluid-lg">
+        {
+          navigation.slice(3).map(link => (
+            <li class="text-theme">
+              <Link link={link} />
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </header>
+</c-wide-header>

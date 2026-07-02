@@ -1,0 +1,229 @@
+---
+import ShopButton from './ShopButton.astro'
+import SplitParagraph from './SplitParagraph/SplitParagraph.astro'
+import { InlineContainer } from '@/components'
+import type { Product } from '@/data'
+
+type Props = {
+  product: Product
+}
+
+const { product } = Astro.props
+---
+
+<article
+  class="c-product-details relative z-above flex w-full"
+  data-gradient={product.gradient}
+  data-main-color={product.tileColor}
+  style=`--tile-background: ${product.tileColor}`
+>
+  <div
+    class="light relative flex w-full gap-x-gutter p-fluid-md max-md:flex-col-reverse max-md:p-gutter"
+  >
+    <div
+      class="user-select-none pointer-events-none absolute top-0 left-0 z-0 h-full w-full touch-none overflow-clip"
+    >
+      <div class="c-product-details_bg relative h-full w-full">
+        <picture class="relative">
+          <img
+            src=`/gradients/gradient-${product.gradient}.png`
+            alt=""
+            class="h-full w-full scale-[1.1] object-cover object-center"
+            loading="lazy"
+            data-scroll
+            data-scroll-speed="-0.02"
+          />
+        </picture>
+      </div>
+    </div>
+    <section
+      class="c-product-details_card text-theme bg-theme relative z-above flex w-full flex-col gap-y-fluid-lg p-gutter md:max-w-[rem(453px)]"
+    >
+      <div class="relative flex flex-col gap-y-fluid-lg">
+        <span
+          class="c-icon absolute top-0 right-0"
+          style="--icon-width:33px;"
+          aria-hidden="true"
+        >
+          <svg
+            width="0.97em"
+            height="1em"
+            viewBox="0 0 26 27"
+            class="svg-aupale-logo"
+            aria-hidden="true"
+            focusable="false"
+            data-icon="aupale-logo"
+          >
+            <use href="#ai:local:aupale-logo"></use>
+          </svg>
+        </span>
+        <div class="flex flex-col gap-y-gutter">
+          <h3 class="sr-only">{product.category} - {product.taste}</h3>
+          <SplitParagraph
+            class="c-split-paragraph [--default-delay:0.05s] -trigger"
+          >
+            <p class="body-xxl">{product.category}</p>
+          </SplitParagraph>
+          <SplitParagraph
+            class="c-split-paragraph [--default-delay:0.1s] -trigger"
+          >
+            <p class="heading-sm">{product.taste}</p>
+          </SplitParagraph>
+        </div>
+        <div class="c-product-details_cta [--default-delay:0.15s]">
+          <ShopButton className="-bg-accent [--cta-width:auto]" />
+        </div>
+      </div>
+      <ul
+        class="text-none mt-auto mb-0 flex flex-col gap-y-fluid-md py-[calc(var(--spacing-fluid-md)-var(--grid-gutter))]"
+        data-field="product_description"
+      >
+        <li
+          class="c-product-details_listing_item mono-xs grid grid-cols-2 gap-x-gutter [--default-delay:0.2s]"
+          style="--index:0"
+        >
+          <h4
+            class="c-product-details_listing_item_label"
+            data-field="product_description_entry_label"
+          >
+            Product Flavor
+          </h4>
+          <p
+            class="c-product-details_listing_item_value"
+            data-field="product_description_entry_value"
+            style="--index:1"
+          >
+            {product.flavor}
+          </p>
+        </li>
+
+        {
+          product.origin && (
+            <li
+              class="c-product-details_listing_item mono-xs grid grid-cols-2 gap-x-gutter [--default-delay:0.2s]"
+              style="--index:1"
+            >
+              <h4
+                class="c-product-details_listing_item_label"
+                data-field="product_description_entry_label"
+              >
+                Origin
+              </h4>
+              <p
+                class="c-product-details_listing_item_value"
+                data-field="product_description_entry_value"
+                style="--index:2"
+              >
+                {product.origin}
+              </p>
+            </li>
+          )
+        }
+
+        <li
+          class="c-product-details_listing_item mono-xs grid grid-cols-2 gap-x-gutter [--default-delay:0.2s]"
+          style="--index:1"
+        >
+          <h4
+            class="c-product-details_listing_item_label"
+            data-field="product_description_entry_label"
+          >
+            Ingredients
+          </h4>
+          <p
+            class="c-product-details_listing_item_value"
+            data-field="product_description_entry_value"
+            style="--index:2"
+          >
+            {product.ingredients}
+          </p>
+        </li>
+        <li
+          class="c-product-details_listing_item mono-xs grid grid-cols-2 gap-x-gutter [--default-delay:0.2s]"
+          style="--index:2"
+        >
+          <h4
+            class="c-product-details_listing_item_label"
+            data-field="product_description_entry_label"
+          >
+            Info
+          </h4>
+          <p
+            class="c-product-details_listing_item_value"
+            data-field="product_description_entry_value"
+            style="--index:3"
+          >
+            {product.info}
+          </p>
+        </li>
+        <li
+          class="c-product-details_listing_item mono-xs grid grid-cols-2 gap-x-gutter [--default-delay:0.2s]"
+          style="--index:3"
+        >
+          <h4
+            class="c-product-details_listing_item_label"
+            data-field="product_description_entry_label"
+          >
+            Production
+          </h4>
+          <p
+            class="c-product-details_listing_item_value"
+            data-field="product_description_entry_value"
+            style="--index:4"
+          >
+            {product.production}
+          </p>
+        </li>
+        <li
+          class="c-product-details_listing_item mono-xs grid grid-cols-2 gap-x-gutter [--default-delay:0.2s]"
+          style="--index:4"
+        >
+          <h4
+            class="c-product-details_listing_item_label"
+            data-field="product_description_entry_label"
+          >
+            The Result
+          </h4>
+          <p
+            class="c-product-details_listing_item_value"
+            data-field="product_description_entry_value"
+            style="--index:5"
+          >
+            {product.result}
+          </p>
+        </li>
+      </ul>
+    </section>
+    <InlineContainer
+      class="relative z-above flex h-auto flex-1 items-center justify-center py-fluid-xl"
+    >
+      <div
+        class="relative h-[100vw] w-screen max-md:max-h-[rem(440px)] max-md:max-w-[rem(440px)] md:h-[calc(var(--cq-min)*0.84)] md:w-[calc(var(--cq-min)*0.84)]"
+      >
+        <div
+          class="c-image -lazy-load c-product-details_listing_media absolute top-0 left-0 h-full w-full"
+          style="--width:1366;--height:2048"
+          data-field="block_product_catalog_media"
+          style="aspect-ratio:0.6669921875"
+        >
+          <picture class="c-image_inner flex h-full w-full">
+            <source
+              srcset=`https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/128x192/filters:format(auto):no_upscale():quality(70) 128w,https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/256x384/filters:format(auto):no_upscale():quality(70) 256w,https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/512x768/filters:format(auto):no_upscale():quality(70) 512w,https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/1024x1535/filters:format(auto):no_upscale():quality(70) 1024w,https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/1440x2159/filters:format(auto):no_upscale():quality(70) 1440w,https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/1920x2879/filters:format(auto):no_upscale():quality(70) 1920w,https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/2048x3071/filters:format(auto):no_upscale():quality(70) 2048w`
+              sizes="(min-width: 1000px) 50vw, (min-width: 700px) 80vw, 100vw"
+            />
+            <img
+              src=`https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/1366x2048/filters:format(auto):no_upscale()`
+              alt=""
+              fetchpriority="auto"
+              loading="lazy"
+              class="c-image_img"
+              onload="this.closest('.c-image')?.classList?.add('is-loaded');"
+              width="1366"
+              height="2048"
+            />
+          </picture>
+        </div>
+      </div>
+    </InlineContainer>
+  </div>
+</article>

@@ -1,0 +1,33 @@
+---
+import { navigation } from '@/data/cms/nav'
+import Link from '../Link.astro'
+import './menu-heaser.css'
+import ShopButton from '../ShopButton.astro'
+---
+
+<script>
+  import './menu-header'
+</script>
+
+<c-menu-header {...Astro.props}>
+  <div class="c-menu-header_inner" data-menu-inner>
+    <menu>
+      <ul class="c-menu-header_anchors accent">
+        {
+          navigation
+            .filter(link => !link.url.startsWith('http'))
+            .map(link => (
+              <li data-tween-child>
+                <Link className="w-full no-underline" link={link} />
+              </li>
+            ))
+        }
+      </ul>
+      <div class="c-menu-header_buttons light">
+        <div data-tween-child class="relative block w-full">
+          <ShopButton />
+        </div>
+      </div>
+    </menu>
+  </div>
+</c-menu-header>

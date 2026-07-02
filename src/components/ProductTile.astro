@@ -1,0 +1,85 @@
+---
+import type { Product } from '@/data'
+
+type Props = {
+  index: number
+  product: Partial<Product>
+}
+
+const { product, index } = Astro.props
+---
+
+<div
+  class="clip-md flex aspect-336/400 lg:col-span-2 lg:aspect-688/400"
+  data-field="block_product_catalog_references"
+>
+  <article
+    class="c-product-tile relative block h-full w-full"
+    data-tweenblock-item="true"
+    data-gradient={product.gradient}
+    data-main-color={product.tileColor}
+    style=`--tile-background: ${product.tileColor}`
+  >
+    <button
+      class="c-product-tile_button absolute top-0 left-0 z-above block h-full w-full cursor-pointer rounded-[calc(var(--radius-lg)+var(--spacing))]"
+      {...{ [`data-product-The-Mocktails-${index}-toggler`]: true }}
+    >
+      <span class="sr-only">See product&nbsp;Mocktail</span>
+    </button>
+    <div
+      class="c-product-tile_inner relative z-0 flex overflow-clip rounded-lg"
+    >
+      <div class="absolute top-1/2 left-1/2 z-above -translate-1/2">
+        <div
+          class="absolute top-1/2 left-1/2 h-(--media-width) w-(--media-width) -translate-1/2"
+        >
+          <div
+            class="c-image w-full -lazy-load c-product-tile_media absolute top-0 left-0 h-full"
+            style="--width:1366;--height:2048"
+            data-field="block_product_catalog_media"
+            style="aspect-ratio:0.6669921875"
+          >
+            <picture class="c-image_inner flex h-full w-full">
+              <source
+                srcset=`https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/128x192/filters:format(auto):no_upscale():quality(70) 128w,https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/256x384/filters:format(auto):no_upscale():quality(70) 256w,https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/512x768/filters:format(auto):no_upscale():quality(70) 512w,https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/1024x1535/filters:format(auto):no_upscale():quality(70) 1024w,https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/1440x2159/filters:format(auto):no_upscale():quality(70) 1440w,https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/1920x2879/filters:format(auto):no_upscale():quality(70) 1920w,https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/2048x3071/filters:format(auto):no_upscale():quality(70) 2048w`
+                sizes="(min-width: 1000px) 33vw, (min-width: 700px) 50vw, 60vw"
+              />
+              <img
+                src=`https://a.storyblok.com/f/288437348636014/1366x2048/${product.imageId}/m/1366x2048/filters:format(auto):no_upscale()`
+                alt=""
+                fetchpriority="auto"
+                loading="lazy"
+                class="c-image_img"
+                onload="this.closest('.c-image')?.classList?.add('is-loaded');"
+                width="1366"
+                height="2048"
+              />
+            </picture>
+          </div>
+        </div>
+      </div>
+      <div
+        class="c-product-tile_header relative z-above flex w-full flex-col justify-end gap-2 p-gutter"
+      >
+        <p class="c-product-tile-header_item body-md">{product.category}</p>
+        <p class="c-product-tile-header_item heading-xxs">{product.taste}</p>
+      </div>
+      <div
+        class="user-select-none pointer-events-none absolute top-0 left-0 z-0 h-full w-full touch-none overflow-clip"
+      >
+        <div class="c-product-tile_bg relative h-full w-full">
+          <picture class="relative">
+            <img
+              src=`/gradients/gradient-${product.gradient}.png`
+              alt=""
+              class="h-full w-full scale-[1.1] object-cover object-center"
+              loading="lazy"
+              data-scroll
+              data-scroll-speed="-0.02"
+            />
+          </picture>
+        </div>
+      </div>
+    </div>
+  </article>
+</div>

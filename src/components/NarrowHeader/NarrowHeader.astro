@@ -1,0 +1,58 @@
+---
+import './narrow-header.css'
+import { Cta, Logo, MenuButton, MenuHeader } from '@/components'
+---
+
+<script>
+  import './narrow-header'
+</script>
+
+<c-narrow-header id="narrow-header" class="c-narrow-header light">
+  <header>
+    <nav class="nav-wrapper" data-header-nav>
+      <ul class="nav-list">
+        <li>
+          <Cta className="c-cta -variant-text c-narrow-header_cta">
+            <a
+              data-component="cta"
+              data-external="true"
+              href="https://www.aupalevodka.shop/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="c-cta-inner"
+            >
+              <span class="c-cta-content">Where to buy?</span>
+            </a>
+          </Cta>
+        </li>
+        <li class="-logo" data-header-logo-wrapper>
+          <Cta className="c-cta -variant-none c-narrow-header-logo">
+            <button
+              data-component="cta"
+              data-external="false"
+              data-no-swup="true"
+              class="c-cta-inner"
+              data-header-button-logo="true"
+            >
+              <span class="c-cta-content">
+                <Logo
+                  data-header-logo="true"
+                  aria-label="Logo"
+                  className="c-logo -is-collapsed"
+                />
+              </span>
+            </button>
+          </Cta>
+        </li>
+        <li>
+          <MenuButton />
+        </li>
+      </ul>
+    </nav>
+    <MenuHeader
+      data-header-menu="true"
+      data-lenis-prevent="true"
+      class="c-menu-header"
+    />
+  </header>
+</c-narrow-header>

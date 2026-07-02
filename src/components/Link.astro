@@ -1,0 +1,28 @@
+---
+import type { NavLink } from '../data/cms/nav'
+import Cta, { type CtaVariant } from './Cta/Cta.astro'
+
+type Props = {
+  link: NavLink
+  className?: string
+  variant?: CtaVariant
+}
+
+const { link, className, variant } = Astro.props
+
+const isExternalLink = /^https?:\/\//.test(link.url)
+---
+
+<Cta className={className} variant={variant}>
+  <a
+    data-component="cta"
+    data-external={isExternalLink}
+    data-no-swup={isExternalLink}
+    target={isExternalLink ? '_blank' : undefined}
+    rel={isExternalLink ? 'noopener noreferrer' : undefined}
+    href={link.url}
+    class="c-cta-inner"
+  >
+    <span class="c-cta-content">{link.label}</span>
+  </a>
+</Cta>

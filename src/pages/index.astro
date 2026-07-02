@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+import { homePage } from '../data/cms'
+import {
+  Hero,
+  Philosophy,
+  Bottle,
+  Vodka,
+  Mocktails,
+  Creators,
+  Prefooter
+} from '@/components'
+---
+
+<Layout title={homePage.seo.title}>
+  <Hero />
+  <Philosophy />
+  <Bottle />
+  <Vodka />
+  <Mocktails />
+  <Creators />
+  <Prefooter />
+</Layout>

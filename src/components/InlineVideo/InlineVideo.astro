@@ -1,0 +1,16 @@
+---
+type Props = {
+  id: string
+  className?: string
+}
+
+const { id, className } = Astro.props
+---
+
+<script>
+  import './inline-video'
+</script>
+
+<c-inline-video id={id} class={className}>
+  <slot />
+</c-inline-video>

@@ -1,0 +1,65 @@
+---
+import { Marquee, Link, Newsletter, ShopButton, FooterLogo } from '@/components'
+---
+
+<footer>
+  <div class="accent text-theme bg-theme pb-fluid-lg">
+    <div class="grid sm:grid-rows-[1fr_auto_1fr]">
+      <FooterLogo />
+      <div
+        class="grid-container grid-cols-1 gap-x-gutter gap-y-fluid-lg sm:row-start-3 sm:grid-cols-2 sm:pt-fluid-2xl"
+      >
+        <Newsletter />
+        <div
+          class="xs:w-[max(grid-space(3/12),rem(337px))] xs:max-w-[rem(500px)] sm:mr-0 sm:ml-auto"
+        >
+          <div class="flex flex-col gap-5">
+            <h2 class="mono-xs opacity-60">Follow us</h2>
+            <ul class="text-none flex flex-col gap-y-1">
+              <li>
+                <Link
+                  link={{
+                    url: 'https://www.facebook.com/',
+                    label: 'Facebook'
+                  }}
+                  variant="underlined"
+                />
+              </li>
+              <li>
+                <Link
+                  link={{
+                    url: 'https://www.instagram.com/',
+                    label: 'Instagram'
+                  }}
+                  variant="underlined"
+                />
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-stacking light text-theme bg-theme @container grid">
+    <Marquee />
+    <div
+      class="flex-container relative items-center justify-center py-fluid-2xl"
+    >
+      <div class="text-none w-[min(180px,100%)] sm:w-[min(335px,100%)]">
+        <ShopButton />
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="light text-theme bg-theme container-divider relative py-[2em] text-mono-xs flex items-center justify-center"
+  >
+    <div class="text-center sm:text-right">
+      <p class="mono-xs">
+        Recreated by <Link
+          link={{ url: 'https://github.com/ilyatitovich', label: 'Ilya Titov' }}
+        />
+      </p>
+    </div>
+  </div>
+</footer>

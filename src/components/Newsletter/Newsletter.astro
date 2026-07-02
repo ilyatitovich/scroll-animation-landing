@@ -1,0 +1,59 @@
+---
+import './newsletter.css'
+import Cta from '../Cta/Cta.astro'
+---
+
+<script>
+  import './newsletter'
+</script>
+
+<div class="xs:w-[max(grid-space(3/12),rem(337px))] xs:max-w-[rem(500px)]">
+  <div class="flex flex-col gap-6">
+    <h2 class="mono-xs opacity-60">Stay in touch</h2>
+    <p class="mono-xs">Sign up for new releases, collaborations and events.</p>
+    <c-newsletter class="c-newsletter">
+      <form id="newsletter" class="c-newsletter_form">
+        <input type="hidden" name="__captcha-token" id="captcha-token" />
+        <input
+          type="hidden"
+          name="__captcha-action"
+          value="newsletter_signup"
+        />
+        <div data-form-body class="c-newsletter_field-wrapper">
+          <input
+            type="email"
+            name="email"
+            id="newsletter-email"
+            class="c-newsletter_input mono-xs"
+            placeholder="Your email"
+            required
+            aria-label="Your email"
+            data-input
+          />
+          <hr class="c-newsletter_hr" />
+          <Cta
+            className="c-cta -variant-transparent c-newsletter_submit [--cta-width:auto]"
+          >
+            <button
+              data-component="cta"
+              data-external="false"
+              type="submit"
+              class="c-cta-inner"
+              data-submit="true"
+            >
+              <span class="c-cta-content">Subscribe</span>
+            </button>
+          </Cta>
+        </div>
+        <!-- <div aria-hidden="true" style="position: absolute; left: -5000px;">
+          <input
+            type="text"
+            name="b_fcc6592bee72bc51e030485f1_bd4523b699"
+            tabindex="-1"
+            value=""
+          />
+        </div> -->
+      </form>
+    </c-newsletter>
+  </div>
+</div>

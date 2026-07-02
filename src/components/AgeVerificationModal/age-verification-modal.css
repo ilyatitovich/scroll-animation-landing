@@ -1,0 +1,80 @@
+.c-age-verification {
+  --modal-background-color: transparent;
+  --modal-padding: 0px;
+  --modal-transition-duration-enter: 0.3s;
+  --modal-blur-color: #000000b3;
+}
+
+.c-age-verification_container {
+  width: 100%;
+  height: 100%;
+}
+
+.c-age-verification_inner {
+  display: flex;
+}
+
+.c-age-verification_card {
+  clip-path: inset(100% 0 0 0 round calc(var(--spacing, 0.25rem) * 2));
+}
+
+html.is-ready .c-age-verification_card {
+  transition: clip-path var(--transition-duration-slow) var(--ease);
+}
+
+html.is-ready .c-age-verification.is-active .c-age-verification_card {
+  clip-path: inset(0 round calc(var(--spacing, 0.25rem) * 2));
+  transition: clip-path var(--transition-duration-slower) var(--ease);
+  transition-delay: var(--default-delay);
+}
+
+.c-age-verification_card_text {
+  opacity: 0;
+}
+
+html.is-ready .c-age-verification_card_text {
+  transition: opacity var(--transition-duration-slow) var(--ease);
+}
+
+html.is-ready .c-age-verification.is-active .c-age-verification_card_text {
+  opacity: 1;
+  transition: opacity var(--transition-duration-slower) var(--ease);
+  transition-delay: var(--default-delay);
+}
+
+.c-age-verification_card_cta {
+  opacity: 0;
+}
+
+html.is-ready .c-age-verification_card_cta {
+  transition: opacity var(--transition-duration-slow) var(--ease);
+}
+
+html.is-ready .c-age-verification.is-active .c-age-verification_card_cta {
+  opacity: 1;
+  transition: opacity var(--transition-duration-slower) var(--ease);
+  transition-delay: var(--default-delay);
+}
+
+.c-age-verification_card_icon {
+  color: currentColor;
+  pointer-events: none;
+  clip-path: inset(-100% 0 100%);
+  display: block;
+  transform: translateY(100%);
+}
+
+html.is-ready .c-age-verification_card_icon {
+  transition:
+    clip-path var(--transition-duration-slow) var(--ease),
+    transform var(--transition-duration-slow) var(--ease);
+}
+
+html.is-ready .c-age-verification.is-active .c-age-verification_card_icon {
+  clip-path: inset(0);
+  transition:
+    clip-path var(--transition-duration-slower) var(--ease),
+    transform var(--transition-duration-slower) var(--ease);
+  transition-delay: var(--default-delay);
+  transform: translate(0);
+}

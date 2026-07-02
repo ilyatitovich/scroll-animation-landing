@@ -1,0 +1,193 @@
+---
+import InlineVideo from '../InlineVideo/InlineVideo.astro'
+import MuxVideo from '../MuxVideo.astro'
+---
+
+<section
+  class="prefooter accent text-theme bg-theme pt-[min-screen(10)] pb-[.16em]"
+>
+  <div class="flex-container gap-y-[.16em]">
+    <div class="@container w-full">
+      <h2
+        class="prefooter-title heading-custom"
+        data-field="pre_footer_title"
+        aria-label="Leave no trace"
+        style="--original-media-width: 16; --original-media-height: 9; --lines-length: 2"
+        data-inview
+        data-inview-toggle
+        data-inview-root-margin="0px 0px -25% 0px"
+      >
+        <span
+          class="prefooter-line"
+          data-index="0"
+          style="--line-index: 0"
+          aria-hidden="true"
+        >
+          <span aria-hidden="true"> Leave </span>
+        </span><span
+          class="prefooter-line"
+          data-index="1"
+          style="--line-index: 1"
+          aria-hidden="true"
+        >
+          <span aria-hidden="true"> <em>no</em> </span><span
+            class="prefooter-media"
+            data-field="pre_footer_media"
+          >
+            <span class="prefooter-media-image">
+              <InlineVideo
+                id="05e743d8-3a25-460d-aeb1-cec7d50176d6"
+                className="group absolute inset-0 w-full"
+                ><MuxVideo
+                  playbackId="7WueVn5qR2Dnh01Y8dImU6hDF00F1S00JXNGQT003eIvf74"
+                  poster="https://image.mux.com/7WueVn5qR2Dnh01Y8dImU6hDF00F1S00JXNGQT003eIvf74/thumbnail.webp?width=700&height=430&fit_mode=smartcrop"
+                /></InlineVideo
+              >
+            </span>
+          </span><span aria-hidden="true"> trace </span>
+        </span>
+      </h2>
+    </div>
+    <div
+      data-field="pre_footer_text"
+      data-tweentext-wrapper
+      data-tweentext-duration="600"
+    >
+      <p
+        class="mono-xs max-w-[rem(323px)] text-center"
+        data-tweentext-split
+        data-tweentext-item
+      >
+        Our commitment extends beyond purity, it’s a matter of responsibility.
+        We use recycled materials, upcycled fruits, and design processes that
+        respect the land that inspires us.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .prefooter {
+    font-size: 17.14cqi;
+  }
+
+  .prefooter-title {
+    --ratio: calc(var(--original-media-width)/var(--original-media-height));
+    --media-height: 0.75em;
+    --media-width: calc(var(--ratio) * var(--media-height));
+    --media-gap-end: 0.15em;
+    --media-gap-start: 0.2em;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+  }
+
+  .prefooter-media {
+    height: var(--media-height);
+    clip-path: inset(100% 0 0 0 round 0.75rem);
+    position: relative;
+    top: 0.025em;
+  }
+
+  html.is-ready.is-age-verification-done .prefooter-media {
+    transition: clip-path var(--exit-duration) var(--ease);
+  }
+
+  html.is-ready.is-age-verification-done
+    .prefooter-title.is-inview
+    .prefooter-media {
+    clip-path: inset(0 round 0.75rem);
+    transition: clip-path var(--reveal-duration) var(--ease)
+      calc(var(--reveal-delay) + 0.1s);
+  }
+
+  .prefooter-media-image {
+    width: var(--media-width);
+    display: inline-block;
+  }
+
+  .prefooter-line {
+    --enter-duration: var(--transition-duration-slow);
+    --exit-duration: var(--transition-duration);
+    --reveal-duration: var(--transition-duration-slow);
+    --stagger-delay: calc(50ms * var(--line-index));
+    --reveal-delay: calc(
+      var(--enter-duration) * 0.75 +
+        (var(--stagger-delay) * (var(--lines-length) - 1))
+    );
+    align-items: baseline;
+    gap: var(--media-gap-end);
+    clip-path: inset(-100% 0 100%);
+    display: inline-flex;
+    transform: translateY(100%);
+  }
+
+  html.is-ready.is-age-verification-done .prefooter-line {
+    transition:
+      transform var(--exit-duration) var(--ease),
+      clip-path var(--exit-duration) var(--ease);
+  }
+
+  html.is-ready.is-age-verification-done
+    .prefooter-title.is-inview
+    .prefooter-line {
+    clip-path: inset(0);
+    transition:
+      transform var(--enter-duration) var(--ease) var(--stagger-delay),
+      clip-path var(--enter-duration) var(--ease) var(--stagger-delay);
+    transform: translate(0);
+  }
+
+  .prefooter-line em {
+    padding-right: 0.08em;
+  }
+
+  .prefooter-line > span:has(+ .prefooter-media) {
+    transform: translate3d(
+      calc(
+        var(--media-width) * 0.5 + var(--media-gap-end) -
+          var(--media-gap-start) * 0.5
+      ),
+      0,
+      0
+    );
+    transform-origin: 100%;
+    display: inline-block;
+  }
+
+  html.is-ready.is-age-verification-done
+    :is(.prefooter-line > span:has(+ .prefooter-media)) {
+    transition: transform var(--exit-duration) var(--ease);
+  }
+
+  html.is-ready.is-age-verification-done
+    .prefooter-title.is-inview
+    :is(.prefooter-line > span:has(+ .prefooter-media)) {
+    transition: transform var(--reveal-duration) var(--ease) var(--reveal-delay);
+    transform: translate(0);
+  }
+
+  .prefooter-media + span {
+    transform: translate3d(
+      calc(
+        (var(--media-width) * 0.5 + var(--media-gap-end)) * -1 +
+          var(--media-gap-start) * 0.5
+      ),
+      0,
+      0
+    );
+    display: inline-block;
+  }
+
+  html.is-ready.is-age-verification-done :is(.prefooter-media + span) {
+    transition: transform var(--exit-duration) var(--ease);
+  }
+
+  html.is-ready.is-age-verification-done
+    .prefooter-title.is-inview
+    :is(.prefooter-media + span) {
+    transition: transform var(--reveal-duration) var(--ease) var(--reveal-delay);
+    transform: translate(0);
+  }
+</style>

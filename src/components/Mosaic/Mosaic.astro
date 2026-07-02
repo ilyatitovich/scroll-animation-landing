@@ -1,0 +1,183 @@
+<script>
+  import './mosaic'
+</script>
+
+<c-mosaic
+  data-scroll="true"
+  data-scroll-css-progress="true"
+  data-scroll-event-progress="mosaic:progress"
+  data-scroll-call="mosaic:inview"
+  data-scroll-repeat="true"
+  class="light bg-theme text-theme relative block py-[min-screen(20)] c-mosaic"
+>
+  <div class="relative mb-[min-screen(10)] w-full py-[min-screen(10)]">
+    <h2
+      data-field="block_mosaic_title"
+      aria-label="In Good Company"
+      class="heading-custom relative z-above flex flex-col text-center text-heading-4xl leading-[.6] max-sm:text-heading-3xl"
+      data-split-text
+    >
+      <span class="mosaic-text-highlight-line" data-index="0">In</span><span
+        class="mosaic-text-highlight-line"
+        data-index="1">Good</span
+      ><span class="mosaic-text-highlight-line" data-index="2">Company</span>
+    </h2>
+    <div
+      data-field="block_mosaic_medias"
+      class="grid-container absolute inset-0 max-sm:opacity-[.75]"
+    >
+      <div
+        class="max-sm:col-span-half relative col-span-4 col-start-1 h-full w-full"
+      >
+        <div
+          data-tween-media
+          class="absolute top-0 left-0 aspect-17/21 w-[75%] min-w-25 sm:z-above"
+        >
+          <div
+            class="c-image w-full -lazy-load clip-md max-sm:clip-sm"
+            style="--width:1080;--height:1350"
+            data-scroll="true"
+            data-scroll-speed=".11"
+            style="aspect-ratio:0.8"
+          >
+            <picture class="c-image_inner flex h-full w-full">
+              <source
+                srcset="https://a.storyblok.com/f/288437348636014/1080x1350/f9ed6e920a/4.jpg/m/128x160/filters:format(auto):no_upscale():quality(70) 128w,https://a.storyblok.com/f/288437348636014/1080x1350/f9ed6e920a/4.jpg/m/256x320/filters:format(auto):no_upscale():quality(70) 256w,https://a.storyblok.com/f/288437348636014/1080x1350/f9ed6e920a/4.jpg/m/512x640/filters:format(auto):no_upscale():quality(70) 512w,https://a.storyblok.com/f/288437348636014/1080x1350/f9ed6e920a/4.jpg/m/1024x1280/filters:format(auto):no_upscale():quality(70) 1024w,https://a.storyblok.com/f/288437348636014/1080x1350/f9ed6e920a/4.jpg/m/1440x1800/filters:format(auto):no_upscale():quality(70) 1440w,https://a.storyblok.com/f/288437348636014/1080x1350/f9ed6e920a/4.jpg/m/1920x2400/filters:format(auto):no_upscale():quality(70) 1920w,https://a.storyblok.com/f/288437348636014/1080x1350/f9ed6e920a/4.jpg/m/2048x2560/filters:format(auto):no_upscale():quality(70) 2048w"
+                sizes="(min-width: 700px) 25vw, 32vw"
+              />
+              <img
+                src="https://a.storyblok.com/f/288437348636014/1080x1350/f9ed6e920a/4.jpg/m/1080x1350/filters:format(auto):no_upscale()"
+                alt=""
+                title=""
+                fetchpriority="auto"
+                loading="lazy"
+                class="c-image_img"
+                onload="this.closest('.c-image')?.classList?.add('is-loaded');"
+                width="1080"
+                height="1350"
+              />
+            </picture>
+          </div>
+        </div>
+        <div
+          data-tween-media
+          class="absolute right-0 bottom-0 aspect-17/21 w-[50%] min-w-20"
+        >
+          <div
+            class="c-image w-full -lazy-load clip-md max-sm:clip-sm"
+            style="--width:720;--height:898"
+            data-scroll="true"
+            data-scroll-speed=".05"
+            style="aspect-ratio:0.8017817371937639"
+          >
+            <picture class="c-image_inner flex h-full w-full">
+              <source
+                srcset="https://a.storyblok.com/f/288437348636014/720x898/c4ba173e24/1.jpg/m/128x160/filters:format(auto):no_upscale():quality(70) 128w,https://a.storyblok.com/f/288437348636014/720x898/c4ba173e24/1.jpg/m/256x319/filters:format(auto):no_upscale():quality(70) 256w,https://a.storyblok.com/f/288437348636014/720x898/c4ba173e24/1.jpg/m/512x639/filters:format(auto):no_upscale():quality(70) 512w,https://a.storyblok.com/f/288437348636014/720x898/c4ba173e24/1.jpg/m/1024x1277/filters:format(auto):no_upscale():quality(70) 1024w,https://a.storyblok.com/f/288437348636014/720x898/c4ba173e24/1.jpg/m/1440x1796/filters:format(auto):no_upscale():quality(70) 1440w,https://a.storyblok.com/f/288437348636014/720x898/c4ba173e24/1.jpg/m/1920x2395/filters:format(auto):no_upscale():quality(70) 1920w,https://a.storyblok.com/f/288437348636014/720x898/c4ba173e24/1.jpg/m/2048x2554/filters:format(auto):no_upscale():quality(70) 2048w"
+                sizes="(min-width: 700px) 17vw, 21vw"
+              />
+              <img
+                src="https://a.storyblok.com/f/288437348636014/720x898/c4ba173e24/1.jpg/m/720x898/filters:format(auto):no_upscale()"
+                alt=""
+                title=""
+                fetchpriority="auto"
+                loading="lazy"
+                class="c-image_img"
+                onload="this.closest('.c-image')?.classList?.add('is-loaded');"
+                width="720"
+                height="898"
+              />
+            </picture>
+          </div>
+        </div>
+      </div>
+      <div
+        class="max-sm:col-span-half relative col-span-4 -col-end-1 h-full w-full"
+      >
+        <div
+          data-tween-media
+          class="absolute top-0 left-0 aspect-17/21 w-[50%] min-w-20 sm:z-above"
+        >
+          <div
+            class="c-image w-full -lazy-load clip-md max-sm:clip-sm"
+            style="--width:720;--height:900"
+            data-scroll="true"
+            data-scroll-speed=".12"
+            style="aspect-ratio:0.8"
+          >
+            <picture class="c-image_inner flex h-full w-full">
+              <source
+                srcset="https://a.storyblok.com/f/288437348636014/720x900/636a2ee63d/6.jpg/m/128x160/filters:format(auto):no_upscale():quality(70) 128w,https://a.storyblok.com/f/288437348636014/720x900/636a2ee63d/6.jpg/m/256x320/filters:format(auto):no_upscale():quality(70) 256w,https://a.storyblok.com/f/288437348636014/720x900/636a2ee63d/6.jpg/m/512x640/filters:format(auto):no_upscale():quality(70) 512w,https://a.storyblok.com/f/288437348636014/720x900/636a2ee63d/6.jpg/m/1024x1280/filters:format(auto):no_upscale():quality(70) 1024w,https://a.storyblok.com/f/288437348636014/720x900/636a2ee63d/6.jpg/m/1440x1800/filters:format(auto):no_upscale():quality(70) 1440w,https://a.storyblok.com/f/288437348636014/720x900/636a2ee63d/6.jpg/m/1920x2400/filters:format(auto):no_upscale():quality(70) 1920w,https://a.storyblok.com/f/288437348636014/720x900/636a2ee63d/6.jpg/m/2048x2560/filters:format(auto):no_upscale():quality(70) 2048w"
+                sizes="(min-width: 700px) 17vw, 21vw"
+              />
+              <img
+                src="https://a.storyblok.com/f/288437348636014/720x900/636a2ee63d/6.jpg/m/720x900/filters:format(auto):no_upscale()"
+                alt=""
+                title=""
+                fetchpriority="auto"
+                loading="lazy"
+                class="c-image_img"
+                onload="this.closest('.c-image')?.classList?.add('is-loaded');"
+                width="720"
+                height="900"
+              />
+            </picture>
+          </div>
+        </div>
+        <div
+          data-tween-media
+          class="absolute right-0 bottom-0 aspect-17/21 w-[75%] min-w-25"
+        >
+          <div
+            class="c-image w-full -lazy-load clip-md max-sm:clip-sm"
+            style="--width:1080;--height:1338"
+            data-scroll="true"
+            data-scroll-speed=".08"
+            style="aspect-ratio:0.8071748878923767"
+          >
+            <picture class="c-image_inner flex h-full w-full">
+              <source
+                srcset="https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/128x159/filters:format(auto):no_upscale():quality(70) 128w,https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/256x317/filters:format(auto):no_upscale():quality(70) 256w,https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/512x634/filters:format(auto):no_upscale():quality(70) 512w,https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/1024x1269/filters:format(auto):no_upscale():quality(70) 1024w,https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/1440x1784/filters:format(auto):no_upscale():quality(70) 1440w,https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/1920x2379/filters:format(auto):no_upscale():quality(70) 1920w,https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/2048x2537/filters:format(auto):no_upscale():quality(70) 2048w"
+                sizes="(min-width: 700px) 25vw, 32vw"
+              />
+              <img
+                src="https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/1080x1338/filters:format(auto):no_upscale()"
+                alt=""
+                title=""
+                fetchpriority="auto"
+                loading="lazy"
+                class="c-image_img"
+                onload="this.closest('.c-image')?.classList?.add('is-loaded');"
+                width="1080"
+                height="1338"
+              />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-container relative h-full w-full">
+    <div
+      data-field="block_mosaic_text_highlight"
+      class="heading-sm max-sm:heading-md col-span-4 col-start-5 row-start-1 mb-fluid-md block pr-1 max-sm:col-span-full max-sm:row-start-2 max-sm:mb-0"
+      data-scroll
+      data-scroll-speed="0.07"
+    >
+      <p>
+        A <em>network</em> of creators, curators, and places that <em>embody</em
+        > the spirit.
+      </p>
+    </div>
+    <div
+      data-field="block_mosaic_text"
+      class="mono-xs col-span-2 col-start-7 row-start-2 block max-sm:col-span-6 max-sm:col-start-1 max-sm:row-start-1 max-sm:my-fluid-xl"
+      data-scroll
+      data-scroll-speed="0.04"
+    >
+      <p>
+        From the far North to cities around the world, Aupale connects those who
+        share a taste for purity, craft, and simplicity.
+      </p>
+    </div>
+  </div>
+</c-mosaic>

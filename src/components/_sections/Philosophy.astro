@@ -1,0 +1,402 @@
+---
+import { InlineVideo, Story, StoryChapter, Triptych } from '@/components'
+import StoryCartography from '../StoryCartography.astro'
+import TriptychCartography from '../TriptychCartography.astro'
+import MuxVideo from '../MuxVideo.astro'
+import TriptychTexture from '../TriptychTexture.astro'
+---
+
+<section class="block-section" id="philosophy">
+  <h2 class="sr-only">Philosophy</h2>
+  <div data-field="section_content">
+    <Story
+      style="height: 600svh; transform: translate3d(0, calc(clamp(0, calc(0 + (1 - 0) * ((var(--progress, 0) - 0.15) / (0 - 0.15))), 1) * -300px), 0); will-change: transform;"
+      data-field="block_story_entries"
+      data-chapter-height="300"
+      data-scroll="true"
+      data-scroll-repeat="true"
+      data-scroll-css-progress="true"
+      data-scroll-event-progress="story:progress"
+      data-scroll-call="story:inview"
+      class="light bg-theme text-theme relative flex w-full flex-col items-center justify-between c-story"
+    >
+      <StoryCartography />
+
+      <StoryChapter
+        style="--parallaxOffset: calc((var(--progress, 0) + var(--chapter-progress, 0)) * -2.5lvh);--chapter-index: 0;--chapters-count: 2;--chapter-progress: clamp(0, calc(0 + (1 - 0) * ((var(--progress, 0) - 0) / (0.5 - 0))), 1);--cover-progress: clamp(0, calc(0 + (1 - 0) * ((var(--chapter-progress, 0) - 0) / (0.2 - 0))), 1);"
+        data-chapter-index="0"
+        class="top-0 left-0 h-full w-full story-cover after:translate-y-[calc(300px*(1-var(--cover-progress,0)))] c-story-chapter absolute"
+      >
+        <div
+          class="top-0 flex h-svh w-full flex-col items-center justify-between overflow-clip sticky"
+        >
+          <div
+            class="relative flex h-full w-full max-w-4xl flex-col items-center justify-center gap-20 text-center max-sm:pt-20"
+          >
+            <div
+              style="transform: translate3d(0, var(--parallaxOffset, 0), 0); will-change: transform;"
+              class="@container w-[min(60cqw,70cqh)]"
+            >
+              <h3
+                class="heading-xl text-[min(17cqi,17cqh)]"
+                data-story-chapter-tagline
+              >
+                <p>
+                  We go back to <em>basics</em>, only <em>real</em> ingredients.
+                </p>
+              </h3>
+            </div>
+            <div
+              class="absolute z-below flex w-full items-center justify-center max-sm:relative max-sm:bottom-fluid-md sm:aspect-square"
+            >
+              <div
+                class="aspect-[1/1.2] w-55 max-sm:relative max-sm:right-0! max-sm:left-0! max-sm:w-35 max-sm:[--parallaxInfluence:.3]! sm:absolute left-[-10%] top-1/2 will-change-transform"
+                style="transform: translate3d(0, calc(var(--parallaxInfluence, 1) * var(--parallaxOffset, 0) * (1 * ((mod(var(--chapter-index, 0), 2) * 2) - 1) * 5) + -50%), 0) rotate(calc(10deg * ((mod(var(--chapter-index, 0), 2) * 2) - 1) * var(--chapter-progress, 0) * 1.5)) scale(1);"
+              >
+                <div data-tween-media class="clip-md relative h-full">
+                  <div
+                    class="c-image w-full -lazy-load -cover"
+                    style="--width:1160;--height:1160"
+                    style="aspect-ratio:1"
+                  >
+                    <picture class="c-image_inner flex h-full w-full">
+                      <source
+                        srcset="https://a.storyblok.com/f/288437348636014/1160x1160/01d08e1ebd/image-13.jpg/m/128x128/filters:format(auto):no_upscale():quality(70) 128w,https://a.storyblok.com/f/288437348636014/1160x1160/01d08e1ebd/image-13.jpg/m/256x256/filters:format(auto):no_upscale():quality(70) 256w,https://a.storyblok.com/f/288437348636014/1160x1160/01d08e1ebd/image-13.jpg/m/512x512/filters:format(auto):no_upscale():quality(70) 512w,https://a.storyblok.com/f/288437348636014/1160x1160/01d08e1ebd/image-13.jpg/m/1024x1024/filters:format(auto):no_upscale():quality(70) 1024w,https://a.storyblok.com/f/288437348636014/1160x1160/01d08e1ebd/image-13.jpg/m/1440x1440/filters:format(auto):no_upscale():quality(70) 1440w,https://a.storyblok.com/f/288437348636014/1160x1160/01d08e1ebd/image-13.jpg/m/1920x1920/filters:format(auto):no_upscale():quality(70) 1920w,https://a.storyblok.com/f/288437348636014/1160x1160/01d08e1ebd/image-13.jpg/m/2048x2048/filters:format(auto):no_upscale():quality(70) 2048w"
+                        sizes="(min-width: 700px) 240px, 280px"
+                      />
+                      <img
+                        src="https://a.storyblok.com/f/288437348636014/1160x1160/01d08e1ebd/image-13.jpg/m/1160x1160/filters:format(auto):no_upscale()"
+                        alt=""
+                        title=""
+                        fetchpriority="auto"
+                        loading="lazy"
+                        class="c-image_img"
+                        onload="this.closest('.c-image')?.classList?.add('is-loaded');"
+                        width="1160"
+                        height="1160"
+                      />
+                    </picture>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="aspect-[1/1.2] w-55 max-sm:relative max-sm:right-0! max-sm:left-0! max-sm:w-35 max-sm:[--parallaxInfluence:.3]! sm:absolute right-[-10%] top-1/2 will-change-transform"
+                style="transform: translate3d(0, calc(var(--parallaxInfluence, 1) * var(--parallaxOffset, 0) * (-1 * ((mod(var(--chapter-index, 0), 2) * 2) - 1) * 5) + -50%), 0) rotate(calc(-10deg * ((mod(var(--chapter-index, 0), 2) * 2) - 1) * var(--chapter-progress, 0) * 1.5)) scale(1)"
+              >
+                <div data-tween-media class="clip-md relative h-full">
+                  <InlineVideo
+                    id="0bd4e29b-c522-4037-a275-a05bc1c43348"
+                    className="group absolute inset-0 w-full -cover"
+                    ><MuxVideo
+                      playbackId="spOLkiqaXv76qJNmauJ02Zz9JpV2uyre3sktek02o02ZYE"
+                      poster="https://image.mux.com/spOLkiqaXv76qJNmauJ02Zz9JpV2uyre3sktek02o02ZYE/thumbnail.webp?width=700&height=430&fit_mode=smartcrop"
+                    /></InlineVideo
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="mono-xs flex max-w-[53ch] flex-col justify-between gap-fluid-sm max-sm:relative sm:absolute sm:bottom-[4lvh]"
+              style="transform: translate3d(0, calc(var(--parallaxOffset, 0) * .75), 0); will-change: transform;"
+            >
+              <p data-story-chapter-label data-field="block_story_label">
+                No additive. No artifice.
+              </p>
+              <p data-story-chapter-text data-field="block_story_text">
+                In a world of shortcuts, we choose restraint. No additives. No
+                artifice. Fewer, better elements handled with care. It’s not
+                about adding more, it’s about leaving aside removing what isn’t
+                necessary, and letting nature do what it already does best.
+              </p>
+            </div>
+          </div>
+        </div>
+      </StoryChapter>
+
+      <StoryChapter
+        style="--parallaxOffset: calc((var(--progress, 0) + var(--chapter-progress, 0)) * -2.5lvh);--chapter-index: 1;--chapters-count: 2;--chapter-progress: clamp(0, calc(0 + (1 - 0) * ((var(--progress, 0) - 0.5) / (1 - 0.5))), 1);--cover-progress: clamp(0, calc(0 + (1 - 0) * ((var(--chapter-progress, 0) - 0) / (0.2 - 0))), 1); position: absolute;"
+        data-chapter-index="1"
+        class="top-0 left-0 h-full w-full Story/StoryChapter"
+      >
+        <div
+          class="top-0 flex h-svh w-full flex-col items-center justify-between overflow-clip"
+          style="position: sticky;"
+        >
+          <div
+            class="relative flex h-full w-full max-w-4xl flex-col items-center justify-center gap-20 text-center max-sm:pt-20"
+          >
+            <div
+              data-field="block_story_tagline"
+              style="transform: translate3d(0, var(--parallaxOffset, 0), 0); will-change: transform;"
+              class="@container w-[min(60cqw,70cqh)]"
+            >
+              <h3
+                class="heading-xl text-[min(17cqi,17cqh)]"
+                data-story-chapter-tagline
+              >
+                <p>
+                  Water born from a<em> landscape</em> carved for <em
+                    >thousands</em
+                  > of years.
+                </p>
+              </h3>
+            </div>
+            <div
+              data-field="block_story_medias"
+              class="absolute z-below flex w-full items-center justify-center max-sm:relative max-sm:bottom-fluid-md sm:aspect-square"
+            >
+              <div
+                class="aspect-[1/1.2] w-55 max-sm:relative max-sm:right-0! max-sm:left-0! max-sm:w-35 max-sm:[--parallaxInfluence:.3]! sm:absolute"
+                style="left: -10%; top: 50%; transform: translate3d(0, calc(var(--parallaxInfluence, 1) * var(--parallaxOffset, 0) * (1 * ((mod(var(--chapter-index, 0), 2) * 2) - 1) * 5) + -50%), 0) rotate(calc(10deg * ((mod(var(--chapter-index, 0), 2) * 2) - 1) * var(--chapter-progress, 0) * 1.5)) scale(1); will-change: transform;"
+              >
+                <div data-tween-media class="clip-md relative h-full">
+                  <InlineVideo
+                    id="d6757811-64aa-4128-a2f8-f9d3c4f268cd"
+                    className="group absolute inset-0 w-full -cover"
+                    ><MuxVideo
+                      playbackId="O3mIWCl768I01AJkU6rNGeUdqwfyFtpuHtv003N1lwRDY"
+                      poster="https://image.mux.com/O3mIWCl768I01AJkU6rNGeUdqwfyFtpuHtv003N1lwRDY/thumbnail.webp?width=700&height=430&fit_mode=smartcrop"
+                    /></InlineVideo
+                  >
+                </div>
+              </div>
+              <div
+                class="aspect-[1/1.2] w-55 max-sm:relative max-sm:right-0! max-sm:left-0! max-sm:w-35 max-sm:[--parallaxInfluence:.3]! sm:absolute"
+                style="right: -10%; top: 50%; transform: translate3d(0, calc(var(--parallaxInfluence, 1) * var(--parallaxOffset, 0) * (-1 * ((mod(var(--chapter-index, 0), 2) * 2) - 1) * 5) + -50%), 0) rotate(calc(-10deg * ((mod(var(--chapter-index, 0), 2) * 2) - 1) * var(--chapter-progress, 0) * 1.5)) scale(1); will-change: transform;"
+              >
+                <div data-tween-media class="clip-md relative h-full">
+                  <div
+                    class="c-image w-full -lazy-load -cover"
+                    style="--width:2400;--height:1554"
+                    style="aspect-ratio:1.5444015444015444"
+                  >
+                    <picture class="c-image_inner flex h-full w-full">
+                      <source
+                        srcset="https://a.storyblok.com/f/288437348636014/5272x3414/137fbe8c45/image-1.jpg/m/128x83/filters:format(auto):no_upscale():quality(70) 128w,https://a.storyblok.com/f/288437348636014/5272x3414/137fbe8c45/image-1.jpg/m/256x166/filters:format(auto):no_upscale():quality(70) 256w,https://a.storyblok.com/f/288437348636014/5272x3414/137fbe8c45/image-1.jpg/m/512x332/filters:format(auto):no_upscale():quality(70) 512w,https://a.storyblok.com/f/288437348636014/5272x3414/137fbe8c45/image-1.jpg/m/1024x663/filters:format(auto):no_upscale():quality(70) 1024w,https://a.storyblok.com/f/288437348636014/5272x3414/137fbe8c45/image-1.jpg/m/1440x932/filters:format(auto):no_upscale():quality(70) 1440w,https://a.storyblok.com/f/288437348636014/5272x3414/137fbe8c45/image-1.jpg/m/1920x1243/filters:format(auto):no_upscale():quality(70) 1920w,https://a.storyblok.com/f/288437348636014/5272x3414/137fbe8c45/image-1.jpg/m/2048x1326/filters:format(auto):no_upscale():quality(70) 2048w"
+                        sizes="(min-width: 700px) 240px, 280px"
+                      />
+                      <img
+                        src="https://a.storyblok.com/f/288437348636014/5272x3414/137fbe8c45/image-1.jpg/m/2400x1554/filters:format(auto):no_upscale()"
+                        alt=""
+                        title=""
+                        fetchpriority="auto"
+                        loading="lazy"
+                        class="c-image_img"
+                        onload="this.closest('.c-image')?.classList?.add('is-loaded');"
+                        width="2400"
+                        height="1554"
+                      />
+                    </picture>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="mono-xs flex max-w-[53ch] flex-col justify-between gap-fluid-sm max-sm:relative sm:absolute sm:bottom-[4lvh]"
+              style="transform: translate3d(0, calc(var(--parallaxOffset, 0) * .75), 0); will-change: transform;"
+            >
+              <p data-story-chapter-label data-field="block_story_label">
+                Our foundation. Our proof.
+              </p>
+              <p data-story-chapter-text data-field="block_story_text">
+                Our journey begins deep beneath the glacier valleys of Quebec. A
+                25,000-year-old natural filtration system, refined by time,
+                untouched by human hands. At only 32 particles per million, it’s
+                among the purest waters on Earth.
+              </p>
+            </div>
+          </div>
+        </div>
+      </StoryChapter>
+    </Story>
+
+    <Triptych
+      data-scroll="true"
+      data-scroll-repeat="true"
+      data-scroll-call="triptych:inview"
+      data-scroll-event-progress="triptych:progress"
+      data-scroll-css-progress="true"
+      class="light bg-theme text-theme vignette-bottom relative block h-full w-full overflow-clip py-[min-screen(50)] c-triptych"
+    >
+      <TriptychCartography />
+      <div class="relative">
+        <div
+          class="relative z-above m-auto aspect-454/829 w-full max-w-[grid-space(4/12)] overflow-clip rounded-full bg-green-light max-lg:max-w-[grid-space(8/12)] max-sm:max-w-[grid-space(10/12,2)]"
+          data-tween-text-wrapper
+        >
+          <div
+            data-field="block_triptych_text"
+            class="relative z-above flex h-full w-full flex-col items-center justify-center self-center px-30 py-50"
+            data-scroll
+            data-scroll-speed="-0.1"
+          >
+            <h3
+              class="heading-md text-center text-[min(8cqi,7cqh)]!"
+              data-split-text
+            >
+              <p>
+                <span
+                  >When nature perfects something, we don’t alter it, we reveal
+                  it.
+                </span>
+              </p>
+            </h3>
+          </div>
+          <div class="absolute top-1/2 left-1/2 h-full w-full -translate-1/2">
+            <TriptychTexture />
+          </div>
+        </div>
+        <div
+          data-field="block_triptych_entries"
+          class="grid-container absolute top-0 h-full w-full grid-rows-4"
+        >
+          <div
+            class="absolute z-above col-span-2 -col-end-2 row-start-1 max-sm:col-span-4 max-sm:-col-end-1"
+            data-scroll
+            data-scroll-speed="0.1"
+          >
+            <div
+              data-tween-media="true"
+              class="flex flex-col items-center justify-center gap-fluid-sm c-caption-media"
+            >
+              <div
+                data-field="block_triptych_entry_media"
+                class="clip-md relative aspect-[1/1.2] w-full overflow-clip"
+                c-caption-media-cover
+              >
+                <div
+                  class="c-image w-full -lazy-load -cover"
+                  style="--width:1080;--height:1338"
+                  style="aspect-ratio:0.8071748878923767"
+                >
+                  <picture class="c-image_inner flex h-full w-full">
+                    <source
+                      srcset="https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/128x159/filters:format(auto):no_upscale():quality(70) 128w,https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/256x317/filters:format(auto):no_upscale():quality(70) 256w,https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/512x634/filters:format(auto):no_upscale():quality(70) 512w,https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/1024x1269/filters:format(auto):no_upscale():quality(70) 1024w,https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/1440x1784/filters:format(auto):no_upscale():quality(70) 1440w,https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/1920x2379/filters:format(auto):no_upscale():quality(70) 1920w,https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/2048x2537/filters:format(auto):no_upscale():quality(70) 2048w"
+                      sizes="(min-width: 700px) 18vw, 33vw"
+                    />
+                    <img
+                      src="https://a.storyblok.com/f/288437348636014/1080x1338/a23b509c13/2.jpg/m/1080x1338/filters:format(auto):no_upscale()"
+                      alt=""
+                      title=""
+                      fetchpriority="auto"
+                      loading="lazy"
+                      class="c-image_img"
+                      onload="this.closest('.c-image')?.classList?.add('is-loaded');"
+                      width="1080"
+                      height="1338"
+                    />
+                  </picture>
+                </div>
+              </div>
+              <div
+                data-field="block_triptych_entry_caption"
+                class="w-full overflow-clip"
+                c-caption-media-caption
+              >
+                <p class="mono-xs">Purity is not created. It’s preserved.</p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="absolute z-above col-span-2 col-start-2 row-start-2 max-sm:col-span-4 max-sm:col-start-1"
+            data-scroll
+            data-scroll-speed="0.2"
+          >
+            <div
+              data-tween-media="true"
+              class="flex flex-col items-center justify-center gap-fluid-sm c-caption-media"
+            >
+              <div
+                data-field="block_triptych_entry_media"
+                class="clip-md relative aspect-[1/1.2] w-full overflow-clip"
+                c-caption-media-cover
+              >
+                <div
+                  class="c-image w-full -lazy-load -cover"
+                  style="--width:2400;--height:3598"
+                  style="aspect-ratio:0.6670372429127293"
+                >
+                  <picture class="c-image_inner flex h-full w-full">
+                    <source
+                      srcset="https://a.storyblok.com/f/288437348636014/5330x7991/02ddd59e0f/image-8.jpg/m/128x192/filters:format(auto):no_upscale():quality(70) 128w,https://a.storyblok.com/f/288437348636014/5330x7991/02ddd59e0f/image-8.jpg/m/256x384/filters:format(auto):no_upscale():quality(70) 256w,https://a.storyblok.com/f/288437348636014/5330x7991/02ddd59e0f/image-8.jpg/m/512x768/filters:format(auto):no_upscale():quality(70) 512w,https://a.storyblok.com/f/288437348636014/5330x7991/02ddd59e0f/image-8.jpg/m/1024x1535/filters:format(auto):no_upscale():quality(70) 1024w,https://a.storyblok.com/f/288437348636014/5330x7991/02ddd59e0f/image-8.jpg/m/1440x2159/filters:format(auto):no_upscale():quality(70) 1440w,https://a.storyblok.com/f/288437348636014/5330x7991/02ddd59e0f/image-8.jpg/m/1920x2878/filters:format(auto):no_upscale():quality(70) 1920w,https://a.storyblok.com/f/288437348636014/5330x7991/02ddd59e0f/image-8.jpg/m/2048x3070/filters:format(auto):no_upscale():quality(70) 2048w"
+                      sizes="(min-width: 700px) 18vw, 33vw"
+                    />
+                    <img
+                      src="https://a.storyblok.com/f/288437348636014/5330x7991/02ddd59e0f/image-8.jpg/m/2400x3598/filters:format(auto):no_upscale()"
+                      alt=""
+                      title=""
+                      fetchpriority="auto"
+                      loading="lazy"
+                      class="c-image_img"
+                      onload="this.closest('.c-image')?.classList?.add('is-loaded');"
+                      width="2400"
+                      height="3598"
+                    />
+                  </picture>
+                </div>
+              </div>
+              <div
+                data-field="block_triptych_entry_caption"
+                class="w-full overflow-clip"
+                c-caption-media-caption
+              >
+                <p class="mono-xs">
+                  Aupale exists not to reinvent, but to respect.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="absolute z-above col-span-2 col-start-8! row-start-4 max-sm:col-span-4"
+            data-scroll
+            data-scroll-speed="0.05"
+          >
+            <div
+              data-tween-media="true"
+              class="flex flex-col items-center justify-center gap-fluid-sm c-caption-media"
+            >
+              <div
+                data-field="block_triptych_entry_media"
+                class="clip-md relative aspect-[1/1.2] w-full overflow-clip"
+                c-caption-media-cover
+              >
+                <div
+                  class="c-image w-full -lazy-load -cover"
+                  style="--width:2400;--height:1253"
+                  style="aspect-ratio:1.9154030327214684"
+                >
+                  <picture class="c-image_inner flex h-full w-full">
+                    <source
+                      srcset="https://a.storyblok.com/f/288437348636014/8064x4210/960c63e129/image-6.jpg/m/128x67/filters:format(auto):no_upscale():quality(70) 128w,https://a.storyblok.com/f/288437348636014/8064x4210/960c63e129/image-6.jpg/m/256x134/filters:format(auto):no_upscale():quality(70) 256w,https://a.storyblok.com/f/288437348636014/8064x4210/960c63e129/image-6.jpg/m/512x267/filters:format(auto):no_upscale():quality(70) 512w,https://a.storyblok.com/f/288437348636014/8064x4210/960c63e129/image-6.jpg/m/1024x535/filters:format(auto):no_upscale():quality(70) 1024w,https://a.storyblok.com/f/288437348636014/8064x4210/960c63e129/image-6.jpg/m/1440x752/filters:format(auto):no_upscale():quality(70) 1440w,https://a.storyblok.com/f/288437348636014/8064x4210/960c63e129/image-6.jpg/m/1920x1002/filters:format(auto):no_upscale():quality(70) 1920w,https://a.storyblok.com/f/288437348636014/8064x4210/960c63e129/image-6.jpg/m/2048x1069/filters:format(auto):no_upscale():quality(70) 2048w"
+                      sizes="(min-width: 700px) 18vw, 33vw"
+                    />
+                    <img
+                      src="https://a.storyblok.com/f/288437348636014/8064x4210/960c63e129/image-6.jpg/m/2400x1253/filters:format(auto):no_upscale()"
+                      alt=""
+                      title=""
+                      fetchpriority="auto"
+                      loading="lazy"
+                      class="c-image_img"
+                      onload="this.closest('.c-image')?.classList?.add('is-loaded');"
+                      width="2400"
+                      height="1253"
+                    />
+                  </picture>
+                </div>
+              </div>
+              <div
+                data-field="block_triptych_entry_caption"
+                class="w-full overflow-clip"
+                c-caption-media-caption
+              >
+                <p class="mono-xs">
+                  We let time, patience, and precision guide every step.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Triptych>
+  </div>
+</section>

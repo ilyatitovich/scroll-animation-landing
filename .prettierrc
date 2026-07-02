@@ -1,0 +1,9 @@
+{
+  "plugins": ["prettier-plugin-astro"],
+  "arrowParens": "avoid",
+  "jsxSingleQuote": false,
+  "quoteProps": "consistent",
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "none"
+}

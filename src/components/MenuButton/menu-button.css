@@ -1,0 +1,109 @@
+.c-menu-button {
+  --primary-color: var(--color-background, var(--color-black));
+  --secondary-color: var(--color-text, var(--color-white));
+  position: relative;
+}
+
+.c-menu-button.-is-opened .c-menu-button_icon span {
+  width: 75%;
+  top: 50%;
+}
+
+.c-menu-button.-is-opened .c-menu-button_icon span:first-child {
+  transform: translateY(-50%) rotate(45deg) scale(var(--scale));
+}
+
+.c-menu-button.-is-opened .c-menu-button_icon span:nth-child(2) {
+  transform: translateY(-50%) rotate(135deg) scale(var(--scale));
+}
+
+.c-menu-button button {
+  font-size: var(--text-mono-xs);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+  justify-content: space-between;
+  place-self: end;
+  align-items: start;
+  gap: 8px;
+  margin-left: auto;
+  margin-right: 0;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.25;
+  display: flex;
+}
+
+@media (any-hover: hover) {
+  .c-menu-button:not(.-is-opened)
+    .c-menu-button
+    button:hover
+    .c-menu-button_icon
+    span:nth-child(2) {
+    width: 100%;
+  }
+
+  .c-menu-button.-is-opened
+    .c-menu-button
+    button:hover
+    .c-menu-button_icon
+    span {
+    --scale: 0.9;
+  }
+}
+
+.c-menu-button:not(.-is-opened)
+  .c-menu-button
+  button:focus-visible
+  .c-menu-button_icon
+  span:nth-child(2) {
+  width: 100%;
+}
+
+.c-menu-button.-is-opened
+  .c-menu-button
+  button:focus-visible
+  .c-menu-button_icon
+  span {
+  --scale: 0.9;
+}
+
+.c-menu-button_content {
+  color: var(--secondary-color);
+  display: inline-block;
+}
+
+.c-menu-button_icon {
+  justify-content: center;
+  align-items: center;
+  width: 23px;
+  height: 5px;
+  display: inline-flex;
+  position: relative;
+  top: 4px;
+}
+
+.c-menu-button_icon span {
+  --scale: 1;
+  background: var(--secondary-color);
+  width: 100%;
+  height: 1.5px;
+  transform: translateY(-50%) rotate(0) scale(var(--scale));
+  position: absolute;
+  left: 0;
+}
+
+html.is-ready.is-age-verification-done :is(.c-menu-button_icon span) {
+  transition-property: top, transform, width;
+  transition-duration: 0.3s;
+  transition-timing-function: var(--ease-in-out);
+}
+
+.c-menu-button_icon span:first-child {
+  top: 0;
+}
+
+.c-menu-button_icon span:nth-child(2) {
+  width: 60%;
+  top: 100%;
+}

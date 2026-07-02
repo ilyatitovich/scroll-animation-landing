@@ -1,0 +1,253 @@
+---
+import InlineVideo from '../InlineVideo/InlineVideo.astro'
+import MuxVideo from '../MuxVideo.astro'
+---
+
+<script>
+  import { animate, eases, onScroll, set } from 'animejs'
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const bottleMediaElement = document.querySelector('[data-bottle-media]')
+
+    if (bottleMediaElement) {
+      set(bottleMediaElement, {
+        '--bottle-media-scale': 0.9,
+        '--bottle-media-clip-path-modifier': 1
+      })
+
+      animate(bottleMediaElement, {
+        '--bottle-media-scale': [0.9, 1],
+        '--bottle-media-clip-path-modifier': [1, 0],
+        'ease': eases.inOut(2),
+        'autoplay': onScroll({
+          enter: 'bottom top+=100',
+          leave: 'top top',
+          sync: true
+        })
+      })
+    }
+  })
+</script>
+
+<section id="the-bottle" class="block-section">
+  <div data-field="section_content">
+    <section
+      class="min-h-lvhs relative block pb-[min-screen(10)] text-white c-bottle"
+      data-scroll
+      data-scroll-css-progress
+    >
+      <div
+        data-field="block_feature_media"
+        class="user-select-none pointer-events-none sticky top-0 z-1 block h-lvh w-full touch-none"
+        style="--parallax-factor: 30lvh;"
+      >
+        <div
+          class="dark-cover absolute top-0 h-[calc(100%+var(--parallax-factor))] w-full"
+          style="transform: translate3d(0, calc(var(--progress, 0) * var(--parallax-factor) * -1), 0) rotate(0) scale(var(--bottle-media-scale, 1)); will-change: transform; transform-origin: top center; clip-path: inset(0 round calc((20 * var(--spacing)) * var(--bottle-media-clip-path-modifier, 1)));"
+          data-bottle-media
+        >
+          <InlineVideo
+            id="deaf007e-2432-48da-9e07-e12a3282bf1b"
+            className="group absolute inset-0 h-full w-full object-cover object-center"
+            ><MuxVideo
+              playbackId="jIHnqZP4801EBywI5lQuASSg86MHXEWMajR0002h3nuntM"
+              poster="https://image.mux.com/jIHnqZP4801EBywI5lQuASSg86MHXEWMajR0002h3nuntM/thumbnail.webp?width=1920&height=1080&fit_mode=smartcrop"
+            /></InlineVideo
+          >
+        </div>
+      </div>
+      <div class="grid-container relative -top-[30lvh] z-above">
+        <div
+          data-field="block_features_title"
+          class="col-span-full col-start-3 mb-[min-screen(30)] max-w-[rem(560px)] max-sm:col-start-1"
+        >
+          <h2
+            class="heading-xl"
+            aria-label="The bottle is our tribute to the source."
+            data-tweentext
+            data-tweentext-split
+            data-tweentext-split-no-accessible
+          >
+            <p>
+              <span>The bottle is our </span>
+              <em><span>tribute</span></em>
+              <span> to the source.</span>
+            </p>
+          </h2>
+        </div>
+        <div
+          data-field="block_features_entries"
+          class="col-span-full flex flex-col gap-y-[max-screen(20)]"
+        >
+          <div
+            data-scroll
+            data-scroll-speed="-0.025"
+            class="min-w-[rem(220px)] max-sm:mr-0 max-sm:ml-0 max-sm:max-w-full sm:max-w-[grid-space(2.5/12)] mr-auto ml-[grid-space(1/12,1)]"
+          >
+            <div
+              class="flex flex-col gap-y-fluid-md max-sm:gap-y-fluid-sm c-bottle-entry"
+              data-tweentext-wrapper
+              data-tweentext-offset="-=10%"
+            >
+              <h3 class="sr-only">Aupale</h3>
+              <div
+                data-field="block_features_entry_label"
+                class="block overflow-clip"
+                data-tweentext-item
+              >
+                <p class="mono-xs">The Name</p>
+              </div>
+              <div
+                data-field="block_features_entry_title"
+                class="block"
+                data-tweentext-is-heading
+                data-tweentext-item
+                data-tweentext-split
+              >
+                <p class="heading-md">Aupale</p>
+              </div>
+              <div
+                data-field="block_features_entry_text"
+                class="block overflow-clip"
+                data-tweentext-item
+                data-tweentext-split
+              >
+                <p class="mono-xs">
+                  Aurora meets opal, October’s birthstone and the month Aupale
+                  was born. Both share the same green iridescence that anchors
+                  our identity.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            data-scroll
+            data-scroll-speed="-0.012"
+            class="min-w-[rem(220px)] max-sm:mr-0 max-sm:ml-0 max-sm:max-w-full sm:max-w-[grid-space(2.5/12)] mr-[grid-space(1/12,1)] ml-auto"
+          >
+            <div
+              class="flex flex-col gap-y-fluid-md max-sm:gap-y-fluid-sm c-bottle-entry"
+              data-tweentext-wrapper
+              data-tweentext-offset="-=10%"
+            >
+              <h3 class="sr-only">Nature&#39;s Dancing Lights</h3>
+              <div
+                data-field="block_features_entry_label"
+                class="block overflow-clip"
+                data-tweentext-item
+              >
+                <p class="mono-xs">The closure</p>
+              </div>
+              <div
+                data-field="block_features_entry_title"
+                class="block"
+                data-tweentext-is-heading
+                data-tweentext-item
+                data-tweentext-split
+              >
+                <p class="heading-md">Nature&#39;s Dancing Lights</p>
+              </div>
+              <div
+                data-field="block_features_entry_text"
+                class="block overflow-clip"
+                data-tweentext-item
+                data-tweentext-split
+              >
+                <p class="mono-xs">
+                  The iconic green marks our origin, a nod to the aurora that
+                  illuminates the glacier valleys where we source our water. A
+                  reminder of where everything begins, in the North under
+                  nature’s dancing lights.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            data-scroll
+            data-scroll-speed="-0.051"
+            class="min-w-[rem(220px)] max-sm:mr-0 max-sm:ml-0 max-sm:max-w-full sm:max-w-[grid-space(2.5/12)] mr-[grid-space(5/12,1)] ml-auto"
+          >
+            <div
+              class="flex flex-col gap-y-fluid-md max-sm:gap-y-fluid-sm c-bottle-entry"
+              data-tweentext-wrapper
+              data-tweentext-offset="-=10%"
+            >
+              <h3 class="sr-only">Modern Classic</h3>
+              <div
+                data-field="block_features_entry_label"
+                class="block overflow-clip"
+                data-tweentext-item
+              >
+                <p class="mono-xs">The bottle</p>
+              </div>
+              <div
+                data-field="block_features_entry_title"
+                class="block"
+                data-tweentext-is-heading
+                data-tweentext-item
+                data-tweentext-split
+              >
+                <p class="heading-md">Modern Classic</p>
+              </div>
+              <div
+                data-field="block_features_entry_text"
+                class="block overflow-clip"
+                data-tweentext-item
+                data-tweentext-split
+              >
+                <p class="mono-xs">
+                  Inspired by early vodka craft and its first bottle
+                  silhouettes, we kept the essence but gave a modern twist to
+                  the recipe and the design.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            data-scroll
+            data-scroll-speed="-0.018"
+            class="min-w-[rem(220px)] max-sm:mr-0 max-sm:ml-0 max-sm:max-w-full sm:max-w-[grid-space(2.5/12)] mr-auto ml-[grid-space(9/12,1)]"
+          >
+            <div
+              class="flex flex-col gap-y-fluid-md max-sm:gap-y-fluid-sm c-bottle-entry"
+              data-tweentext-wrapper
+              data-tweentext-offset="-=10%"
+            >
+              <h3 class="sr-only">The Flow of Water</h3>
+              <div
+                data-field="block_features_entry_label"
+                class="block overflow-clip"
+                data-tweentext-item
+              >
+                <p class="mono-xs">The base</p>
+              </div>
+              <div
+                data-field="block_features_entry_title"
+                class="block"
+                data-tweentext-is-heading
+                data-tweentext-item
+                data-tweentext-split
+              >
+                <p class="heading-md">The Flow of Water</p>
+              </div>
+              <div
+                data-field="block_features_entry_text"
+                class="block overflow-clip"
+                data-tweentext-item
+                data-tweentext-split
+              >
+                <p class="mono-xs">
+                  At the base, glass moves to the flow of water. Ripples frozen
+                  in time, echoing the currents that shaped its spirit over the
+                  centuries. Every surface catches light like a glacier at dawn.
+                  A tactile landscape where design meets the raw beauty of the
+                  elements.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>

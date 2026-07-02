@@ -1,0 +1,404 @@
+@layer theme {
+  :root,
+  :host {
+    --font-sans: var(--font-sans);
+    --font-serif: var(--font-serif);
+    --font-mono: var(--font-mono);
+    --color-black: oklch(17.216% 0.01154 260.654);
+    --color-white: oklch(100% 0.00011 271.152);
+    --spacing: 0.25rem;
+    --breakpoint-sm: 700px;
+    --breakpoint-md: 1000px;
+    --breakpoint-lg: 1200px;
+    --breakpoint-xl: 1400px;
+    --breakpoint-2xl: 1600px;
+    --container-3xl: 48rem;
+    --container-4xl: 56rem;
+    --radius-sm: var(--border-radius-sm);
+    --radius-md: var(--border-radius-md);
+    --radius-lg: var(--border-radius-lg);
+    --radius-xl: var(--border-radius-xl);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-transition-duration: 0.15s;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+    --text-heading-4xl: clamp(7.5rem, 4.8913rem + 13.0435vw, 15rem);
+    --text-heading-3xl: clamp(6rem, 3.7391rem + 11.3043vw, 12.5rem);
+    --text-heading-2xl: clamp(5rem, 3.2609rem + 8.6957vw, 10rem);
+    --text-heading-xl: clamp(3.75rem, 2.8804rem + 4.3478vw, 6.25rem);
+    --text-heading-lg: clamp(3rem, 2.3043rem + 3.4783vw, 5rem);
+    --text-heading-md: clamp(2.25rem, 1.6196rem + 3.1522vw, 4.0625rem);
+    --text-heading-sm: clamp(1.5rem, 1.1522rem + 1.7391vw, 2.5rem);
+    --text-heading-xs: clamp(1.25rem, 0.9891rem + 1.3043vw, 2rem);
+    --text-heading-xxs: clamp(1.0625rem, 1.019rem + 0.2174vw, 1.1875rem);
+    --text-body-xs: clamp(0.75rem, 0.7065rem + 0.2174vw, 0.875rem);
+    --text-body-sm: clamp(0.875rem, 0.8315rem + 0.2174vw, 1rem);
+    --text-body-md: clamp(1rem, 0.9565rem + 0.2174vw, 1.125rem);
+    --text-body-lg: clamp(1.875rem, 1.788rem + 0.4348vw, 2.125rem);
+    --text-body-xxl: clamp(2.25rem, 2.0543rem + 0.9783vw, 2.8125rem);
+    --text-button: clamp(1rem, 0.913rem + 0.4348vw, 1.25rem);
+    --text-mono-sm: clamp(1.0625rem, 0.9973rem + 0.3261vw, 1.25rem);
+    --text-mono-xs: clamp(0.625rem, 0.5815rem + 0.2174vw, 0.75rem);
+    --color-green-light: oklch(88.803% 0.01773 164.921);
+    --color-green-dark: #929c99;
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    :root,
+    :host {
+      --color-green-dark: color-mix(
+        in oklch,
+        var(--color-green-light) 68%,
+        var(--color-black)
+      );
+    }
+  }
+  :root,
+  :host {
+    --spacing-unit-sm: var(--unit-sm);
+    --spacing-unit-md: var(--unit-md);
+    --spacing-gutter: var(--spacing-unit-md);
+    --spacing-fluid-xs: clamp(0.5rem, 0.4565rem + 0.2174vw, 0.625rem);
+    --spacing-fluid-sm: clamp(0.875rem, 0.788rem + 0.4348vw, 1.125rem);
+    --spacing-fluid-md: clamp(1.5rem, 1.3696rem + 0.6522vw, 1.875rem);
+    --spacing-fluid-lg: clamp(2rem, 1.8261rem + 0.8696vw, 2.5rem);
+    --spacing-fluid-xl: clamp(2.5rem, 2.1522rem + 1.7391vw, 3.5rem);
+    --spacing-fluid-2xl: clamp(3.5rem, 2.9783rem + 2.6087vw, 5rem);
+    --spacing-fluid-3xl: clamp(5rem, 3.9565rem + 5.2174vw, 8rem);
+    --spacing-fluid-4xl: clamp(8rem, 7.3043rem + 3.4783vw, 10rem);
+    --spacing-fluid-5xl: clamp(10rem, 9.3043rem + 3.4783vw, 12rem);
+    --breakpoint-2xs: 340px;
+    --breakpoint-xs: 500px;
+    --breakpoint-3xl: 1800px;
+    --breakpoint-4xl: 2000px;
+    --breakpoint-5xl: 2400px;
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+    --transition-duration-fast: 0.2s;
+    --transition-duration: 0.4s;
+    --transition-duration-slow: 0.6s;
+    --transition-duration-slower: 0.8s;
+    --transition-duration-slowest: 1s;
+    --ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+    --spring-ease: linear(
+      0,
+      0.0073,
+      0.0274,
+      0.0578,
+      0.0962,
+      0.1408,
+      0.1899,
+      0.242,
+      0.2958,
+      0.3502,
+      0.4045,
+      0.4578,
+      0.5096,
+      0.5594,
+      0.6068,
+      0.6516,
+      0.6936,
+      0.7326,
+      0.7687,
+      0.8019,
+      0.8321,
+      0.8595,
+      0.8841,
+      0.9062,
+      0.9257,
+      0.9429,
+      0.958,
+      0.971,
+      0.9823,
+      0.9918,
+      0.9998,
+      1.0064,
+      1.0118,
+      1.0161,
+      1.0194,
+      1.0219,
+      1.0236,
+      1.0247,
+      1.0253,
+      1.0254,
+      1.0251,
+      1.0245,
+      1.0237,
+      1.0227,
+      1.0215,
+      1.0202,
+      1.0189,
+      1.0175,
+      1.0162,
+      1.0148,
+      1.0134,
+      1.0121,
+      1.0109,
+      1.0097,
+      1.0086,
+      1.0075,
+      1.0066,
+      1.0057,
+      1.0048,
+      1.0041,
+      1.0034,
+      1.0028,
+      1.0023,
+      1.0018,
+      1.0014,
+      1.001,
+      1.0007,
+      1.0004,
+      1.0002,
+      1,
+      0.9998,
+      0.9997,
+      0.9996,
+      0.9995,
+      0.9994,
+      0.9994,
+      0.9994,
+      0.9994,
+      0.9994,
+      0.9994,
+      0.9994,
+      0.9994,
+      0.9994,
+      0.9995,
+      0.9995,
+      0.9995,
+      0.9996,
+      0.9996,
+      0.9996,
+      0.9997,
+      0.9997,
+      0.9997,
+      0.9998,
+      0.9998,
+      0.9998,
+      0.9998,
+      0.9999,
+      0.9999,
+      0.9999,
+      0.9999,
+      1
+    );
+    --smooth-ease: linear(
+      0,
+      0.0001,
+      0.0002,
+      0.0005,
+      0.0008,
+      0.0011,
+      0.0016,
+      0.0021,
+      0.0027,
+      0.0034,
+      0.0042,
+      0.005,
+      0.006,
+      0.0071,
+      0.0082,
+      0.0095,
+      0.0108,
+      0.0123,
+      0.0139,
+      0.0156,
+      0.0175,
+      0.0194,
+      0.0215,
+      0.0238,
+      0.0262,
+      0.0287,
+      0.0314,
+      0.0343,
+      0.0374,
+      0.0406,
+      0.044,
+      0.0477,
+      0.0515,
+      0.0556,
+      0.06,
+      0.0646,
+      0.0695,
+      0.0747,
+      0.0802,
+      0.086,
+      0.0922,
+      0.0988,
+      0.1059,
+      0.1134,
+      0.1215,
+      0.1301,
+      0.1393,
+      0.1492,
+      0.16,
+      0.1716,
+      0.1842,
+      0.1979,
+      0.2131,
+      0.2298,
+      0.2484,
+      0.2694,
+      0.2933,
+      0.321,
+      0.3538,
+      0.3935,
+      0.443,
+      0.5053,
+      0.5783,
+      0.6485,
+      0.705,
+      0.7485,
+      0.7826,
+      0.8102,
+      0.8331,
+      0.8524,
+      0.8691,
+      0.8836,
+      0.8963,
+      0.9076,
+      0.9177,
+      0.9267,
+      0.9348,
+      0.942,
+      0.9486,
+      0.9546,
+      0.96,
+      0.9649,
+      0.9693,
+      0.9733,
+      0.9769,
+      0.9802,
+      0.9831,
+      0.9858,
+      0.9882,
+      0.9902,
+      0.9921,
+      0.9937,
+      0.9951,
+      0.9963,
+      0.9974,
+      0.9982,
+      0.9989,
+      0.9994,
+      0.9997,
+      0.9999,
+      1
+    );
+    --smoother-ease: linear(
+      0,
+      0.0547,
+      0.107,
+      0.1568,
+      0.2044,
+      0.2497,
+      0.2928,
+      0.334,
+      0.3731,
+      0.4103,
+      0.4457,
+      0.4793,
+      0.5112,
+      0.5415,
+      0.5703,
+      0.5975,
+      0.6233,
+      0.6478,
+      0.6709,
+      0.6927,
+      0.7134,
+      0.7329,
+      0.7513,
+      0.7686,
+      0.7849,
+      0.8003,
+      0.8148,
+      0.8284,
+      0.8411,
+      0.8531,
+      0.8643,
+      0.8748,
+      0.8846,
+      0.8938,
+      0.9024,
+      0.9104,
+      0.9178,
+      0.9248,
+      0.9312,
+      0.9372,
+      0.9428,
+      0.9479,
+      0.9527,
+      0.9571,
+      0.9611,
+      0.9648,
+      0.9683,
+      0.9714,
+      0.9743,
+      0.977,
+      0.9794,
+      0.9816,
+      0.9836,
+      0.9854,
+      0.9871,
+      0.9886,
+      0.9899,
+      0.9911,
+      0.9922,
+      0.9932,
+      0.9941,
+      0.9949,
+      0.9956,
+      0.9962,
+      0.9967,
+      0.9972,
+      0.9976,
+      0.998,
+      0.9983,
+      0.9986,
+      0.9988,
+      0.999,
+      0.9992,
+      0.9993,
+      0.9995,
+      0.9996,
+      0.9997,
+      0.9997,
+      0.9998,
+      0.9998,
+      0.9999,
+      0.9999,
+      0.9999,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    );
+    --z-index-noise: 10000;
+    --z-index-modal: 2000;
+    --z-index-header: 1000;
+    --z-index: 0;
+    --z-index-above: 1;
+    --z-index-below: -1;
+    --grid-gutter: var(--spacing-gutter);
+    --grid-margin: 24px;
+    --grid-margin-sm: 16px;
+  }
+}

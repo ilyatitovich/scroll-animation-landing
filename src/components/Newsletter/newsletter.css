@@ -1,0 +1,39 @@
+.c-newsletter {
+  display: block;
+}
+
+.c-newsletter_form {
+  position: relative;
+}
+
+.c-newsletter_field-wrapper {
+  border: 1px solid;
+  display: flex;
+  position: relative;
+}
+
+.c-newsletter_input {
+  padding-inline: 1rem;
+  flex: 1;
+}
+
+.c-newsletter_input::-moz-placeholder {
+  color: currentColor;
+  opacity: 0.5;
+}
+
+.c-newsletter_input::placeholder {
+  color: currentColor;
+  opacity: 0.5;
+}
+
+.c-newsletter_submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.c-newsletter_hr {
+  background-color: currentColor;
+  width: 1px;
+  height: auto;
+}

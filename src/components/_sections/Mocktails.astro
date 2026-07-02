@@ -1,0 +1,125 @@
+---
+import '@/styles/components/product-modal.css'
+import InlineVideo from '../InlineVideo/InlineVideo.astro'
+import MuxVideo from '../MuxVideo.astro'
+import ProductTile from '../ProductTile.astro'
+import type { Product } from '@/data'
+import Modal from '../Modal/Modal.astro'
+import ProductDetails from '../ProductDetails.astro'
+import Cta from '../Cta/Cta.astro'
+import { mocktails } from '@/data'
+---
+
+<section class="block-section" id="mocktails">
+  <div data-field="section_content">
+    <section
+      class="c-product-catalog light bg-theme text-theme container gap-y-gutter pt-fluid-4xl pb-fluid-md"
+    >
+      <div class="flex flex-col gap-y-gutter">
+        <div
+          class="w-full max-w-full md:max-w-[grid-space(2/3)] lg:max-w-[grid-space(1/2)]"
+        >
+          <div
+            class="flex max-w-[rem(576px)] flex-col gap-y-1"
+            data-tweentext-wrapper
+            data-tweentext-duration="600"
+          >
+            <h2 class="sr-only">Mocktails</h2>
+            <p
+              class="heading-md capitalize"
+              aria-hidden="true"
+              data-field="block_product_catalog_title"
+              data-tweentext-item
+            >
+             Mocktails
+            </p>
+            <p
+              class="heading-md capitalize opacity-40"
+              aria-hidden="true"
+              data-field="block_product_catalog_text"
+              data-tweentext-split
+              data-tweentext-item
+            >
+              Clean. 100% Natural. Taste the Difference
+            </p>
+          </div>
+        </div>
+        <div
+          class="@container grid grid-flow-dense grid-cols-1 gap-gutter sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+          data-tweenblock-wrapper
+          data-tweenblock-offset="-=80%"
+        >
+          <div
+            class="clip-md relative col-span-full aspect-688/400 overflow-clip md:col-span-2"
+            data-tweenblock-item
+          >
+            <div
+              class="absolute inset-0 scale-[1.15]"
+              data-scroll
+              data-scroll-speed="-0.02"
+            >
+              <InlineVideo
+                id="d9eb04d1-418d-49ad-b65a-be86b07e2e17"
+                className="group absolute inset-0 w-full"
+                ><MuxVideo
+                  playbackId="5grTD2C02SWc21Bzuee5702Ou712BE00dOzfjZg02esscJw"
+                  poster="https://image.mux.com/5grTD2C02SWc21Bzuee5702Ou712BE00dOzfjZg02esscJw/thumbnail.webp?width=700&height=430&fit_mode=smartcrop"
+                /></InlineVideo
+              >
+            </div>
+          </div>
+          <div class="contents">
+            {
+              mocktails.map((mocktail, index) => (
+                <ProductTile index={index} product={mocktail as Product} />
+                <Modal     
+                data-gradient={mocktail.gradient}
+                data-main-color={mocktail.tileColor}
+                data-lenis-prevent="true"
+                data-modal-name={`product-The-Mocktails-${index}`}
+                data-split-paragraph-trigger="true"
+                class="c-product-modal modal">
+              <div
+                class="c-product-modal_container modal_container"
+                data-product-The-Mocktails-0-target
+              >
+                <div class="c-product-modal_inner modal_inner">
+                  
+                  <ProductDetails product={mocktail as Product}/>
+                  <Cta
+                    className="c-product-modal_close z-above [--cta-width:auto]"
+                    variant='filled'
+                  >
+                    <button
+                      data-component="cta"
+                      data-external="false"
+                      class="c-cta-inner"
+                     {...{ [`data-product-The-Mocktails-${index}-toggler`]: true }}
+                    >
+                      <span class="c-cta-content">CLOSE</span>
+                    </button>
+                  </Cta>
+                              <div
+                    class="user-select-none pointer-events-none absolute top-0 left-0 z-0 h-full w-full touch-none overflow-clip"
+                  >
+                    <picture>
+                      <img
+                        src="/gradients/gradient-03.png"
+                        alt="Mocktail"
+                        class="h-full w-full object-cover object-center"
+                        style="--gradient-width: 525px; --gradient-height: 525px; --gradient-ratio: 1;"
+                        loading="lazy"
+                      />
+                    </picture>
+                  </div>
+                  </div>
+                  </div>
+                </Modal>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>

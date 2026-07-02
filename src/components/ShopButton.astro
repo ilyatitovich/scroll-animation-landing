@@ -1,0 +1,44 @@
+---
+import Cta from './Cta/Cta.astro'
+
+const shopUrl = '/'
+---
+
+<Cta variant="filled">
+  <a
+    data-component="cta"
+    data-external="true"
+    href={shopUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="c-cta-inner"
+  >
+    <span class="c-cta-content">Shop now</span>
+    <span class="c-icon c-cta-icon" data-icon>
+      <svg
+        class="svg-external-arrow"
+        data-icon="external-arrow"
+        width="9"
+        height="9"
+        viewBox="0 0 9 9"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M-4.76837e-06 0.510009L8 0.51001"
+          stroke="currentColor"
+          stroke-linejoin="round"
+        >
+        </path>
+        <path
+          d="M8 8.49989V0.499878"
+          stroke="currentColor"
+          stroke-linejoin="round"
+        >
+        </path>
+        <path d="M0.5 8L8 0.5" stroke="currentColor" stroke-linecap="round"
+        ></path>
+      </svg>
+    </span>
+  </a>
+</Cta>

@@ -1,0 +1,19 @@
+---
+import './cta.css'
+export type CtaVariant = 'text' | 'underlined' | 'filled' | 'outlined'
+
+type Props = {
+  className?: string
+  variant?: CtaVariant
+}
+
+const { className, variant = 'text' } = Astro.props
+---
+
+<script>
+  import './cta'
+</script>
+
+<c-cta class:list={[className, `c-cta -variant-${variant}`]}>
+  <slot />
+</c-cta>

@@ -1,0 +1,288 @@
+---
+import '../styles/index.css'
+
+import {
+  AgeVerificationModal,
+  NarrowHeader,
+  Footer,
+  WideHeader
+} from '@/components'
+
+type Props = {
+  title: string
+  headerTheme?: 'light' | 'dark'
+}
+
+const { title, headerTheme = 'dark' } = Astro.props
+---
+
+<script>
+  import '@/lib/app'
+</script>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+
+    <style is:global>
+      @font-face {
+        font-family: Martha-a6f99d8cc2cc3d04;
+        src: url('/fonts/4dca34597fc843da.woff2') format('woff2');
+        font-display: swap;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: Martha-a6f99d8cc2cc3d04;
+        src: url('/fonts/f536ef4a0dd0a096.woff2') format('woff2');
+        font-display: swap;
+        font-weight: 700;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'Martha-a6f99d8cc2cc3d04 fallback: Arial';
+        src: local('Arial');
+        font-display: swap;
+        font-weight: 400;
+        font-style: normal;
+        size-adjust: 139.0756%;
+        ascent-override: 59.3203%;
+        descent-override: 12.5831%;
+        line-gap-override: 0%;
+      }
+
+      @font-face {
+        font-family: 'Martha-a6f99d8cc2cc3d04 fallback: Arial';
+        src: local('Arial');
+        font-display: swap;
+        font-weight: 700;
+        font-style: normal;
+        size-adjust: 139.0756%;
+        ascent-override: 59.3203%;
+        descent-override: 12.5831%;
+        line-gap-override: 0%;
+      }
+
+      :root {
+        --font-mono:
+          Martha-a6f99d8cc2cc3d04, 'Martha-a6f99d8cc2cc3d04 fallback: Arial',
+          sans-serif;
+      }
+    </style>
+    <link
+      rel="preload"
+      href="/fonts/4dca34597fc843da.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/f536ef4a0dd0a096.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style is:global>
+      @font-face {
+        font-family: HelveticaNowDisplay-a2f8c48b330dbb44;
+        src: url('/fonts/ef70c741b71c5edb.woff2') format('woff2');
+        font-display: swap;
+        font-weight: 500;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'HelveticaNowDisplay-a2f8c48b330dbb44 fallback: Arial';
+        src: local('Arial');
+        font-display: swap;
+        font-weight: 500;
+        font-style: normal;
+        size-adjust: 98.9231%;
+        ascent-override: 112.2084%;
+        descent-override: 36.3919%;
+        line-gap-override: 0%;
+      }
+
+      :root {
+        --font-sans:
+          HelveticaNowDisplay-a2f8c48b330dbb44,
+          'HelveticaNowDisplay-a2f8c48b330dbb44 fallback: Arial', sans-serif;
+      }
+    </style>
+    <link
+      rel="preload"
+      href="/fonts/ef70c741b71c5edb.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style is:global>
+      @font-face {
+        font-family: InstrumentSerif-20eeea0c6e7eec58;
+        src: url('/fonts/ad17b6dd6ed06a28.woff2') format('woff2');
+        font-display: swap;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'InstrumentSerif-20eeea0c6e7eec58 fallback: Times New Roman';
+        src: local('Times New Roman');
+        font-display: swap;
+        font-weight: 400;
+        font-style: normal;
+        size-adjust: 83.9385%;
+        ascent-override: 117.9435%;
+        descent-override: 36.9318%;
+        line-gap-override: 0%;
+      }
+
+      :root {
+        --font-serif:
+          InstrumentSerif-20eeea0c6e7eec58,
+          'InstrumentSerif-20eeea0c6e7eec58 fallback: Times New Roman', serif;
+      }
+    </style>
+    <link
+      rel="preload"
+      href="/fonts/ad17b6dd6ed06a28.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style is:global>
+      @layer components {
+        .c-logo {
+          --color: var(--color-text, var(--color-white));
+          --logotype-ratio: calc(453/193);
+          --logomark-ratio: calc(111/116);
+          --logo-base-height: 27px;
+          --logotype-base-height: 38px;
+          --gap-base: 10px;
+          --logomark-height: var(--logo-base-height);
+          --logotype-height: 0px;
+          --gap: 0px;
+          --logotype-width: calc(
+            var(--logotype-height) * var(--logotype-ratio)
+          );
+          --logomark-width: calc(
+            var(--logomark-height) * var(--logomark-ratio)
+          );
+          --logo-open-height: clamp(32px, 6lvh, 40px);
+          --logotype-open-height: clamp(42px, 7lvh, 52px);
+          width: max(var(--logotype-width), var(--logomark-width));
+          height: calc(
+            var(--logomark-height) + var(--gap) + var(--logotype-height)
+          );
+          place-self: center;
+          display: flex;
+          position: relative;
+        }
+
+        .c-logo svg path {
+          color: var(--color);
+        }
+
+        html.is-ready :is(.c-logo svg path) {
+          transition-duration: var(--transition-duration-fast);
+          transition-property: color;
+          transition-timing-function: var(--ease);
+        }
+
+        html.is-ready .c-logo {
+          transition-property: height, width;
+          transition-duration: var(--transition-duration-slow);
+          transition-timing-function: var(--smooth-ease);
+        }
+
+        html.is-ready .c-logo.-logotype-visible {
+          --logomark-height: var(--logo-open-height);
+          --logotype-height: var(--logotype-open-height);
+          --gap: var(--gap-base);
+        }
+
+        .c-wide-header .c-logo {
+          --logo-open-height: var(--logo-base-height);
+          --logotype-open-height: var(--logotype-base-height);
+        }
+
+        .c-logo_inner {
+          width: 100%;
+          height: 100%;
+          position: relative;
+        }
+
+        .c-logo_logotype {
+          position: absolute;
+          top: 0;
+          left: 0;
+        }
+
+        .c-logo_logotype svg {
+          height: var(--logotype-height);
+          width: var(--logotype-width);
+        }
+
+        html.is-ready :is(.c-logo_logotype svg) {
+          transition-property: height, width;
+          transition-duration: var(--transition-duration-slow);
+          transition-timing-function: var(--smooth-ease);
+        }
+
+        .c-logo_mark {
+          z-index: 1;
+          height: var(--logomark-height);
+          width: var(--logomark-width);
+          display: block;
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translate(-50%);
+        }
+
+        .c-logo_mark svg {
+          width: 100%;
+          height: 100%;
+        }
+
+        html.is-ready :is(.c-logo_mark svg),
+        html.is-ready .c-logo_mark {
+          transition-property: height, width;
+          transition-duration: var(--transition-duration-slow);
+          transition-timing-function: var(--smooth-ease);
+        }
+      }
+    </style>
+    <script>
+      if (history.scrollRestoration) {
+        history.scrollRestoration = 'manual'
+      }
+    </script>
+  </head>
+  <body>
+    <div id="background" class="hidden">
+      <div class="noise" aria-hidden="true"></div>
+      <div class="white-background" aria-hidden="true"></div>
+      <div class="desaturate-background" aria-hidden="true"></div>
+    </div>
+    <AgeVerificationModal />
+    <div id="swup" class="transition-fade" style="visibility: hidden;">
+      <WideHeader theme={headerTheme} />
+      <NarrowHeader />
+      <div id="content">
+        <main>
+          <slot />
+        </main>
+        <Footer />
+      </div>
+    </div>
+  </body>
+</html>

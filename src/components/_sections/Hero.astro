@@ -1,0 +1,239 @@
+---
+import { Cta, InlineVideo, MuxVideo, VideoModal, Logo } from '@/components'
+---
+
+<script>
+  import {
+    animate,
+    createTimeline,
+    eases,
+    set,
+    stagger,
+    TextSplitter
+  } from 'animejs'
+  import { $ageIsVerified } from '@/lib/stores/age'
+  import { ageConfig } from '@/lib/config'
+  import {
+    revealText,
+    initTextTween,
+    initBlocksTween,
+    revealBlock,
+    blockAnimationConfig
+  } from '@/lib/animation'
+  import { delay } from '@/lib/utils'
+
+  initBlocksTween(
+    ['[data-hero-background-media]', '[data-hero-player-video]'],
+    {
+      opacity: 1
+    }
+  )
+
+  initTextTween(['[data-hero-heading] span', '[data-hero-logo]'], {
+    opacity: 1
+  })
+
+  const timeline = createTimeline({ autoplay: false })
+
+  timeline.add(
+    '[data-hero-inner]',
+    {
+      filter: ['blur(15px)', 'blur(0px)'],
+      duration: 2500,
+      ease: eases.outExpo
+    },
+    0
+  )
+
+  timeline.sync(
+    revealBlock('[data-hero-background-media]', {
+      onComplete: t => {
+        animate(t.targets[0], {
+          clipPath: blockAnimationConfig.clipNone,
+          duration: blockAnimationConfig.duration,
+          ease: blockAnimationConfig.ease
+        })
+      }
+    }),
+    0
+  )
+
+  timeline.sync(revealText('[data-hero-logo]'), '<-=100')
+  timeline.sync(
+    revealText('[data-hero-heading] span', {
+      delay: stagger(100)
+    }),
+    '<<-=200'
+  )
+  timeline.sync(
+    revealBlock('[data-hero-player-video]', {
+      onComplete: t => {
+        animate(t.targets[0], {
+          clipPath: blockAnimationConfig.clipNone,
+          duration: blockAnimationConfig.duration,
+          ease: blockAnimationConfig.ease
+        })
+      }
+    }),
+    '<<+=200'
+  )
+
+  const textSplitter = new TextSplitter('[data-hero-caption-description]', {
+    words: false,
+    chars: false,
+    lines: { wrap: true }
+  })
+
+  textSplitter.addEffect(
+    t => (
+      delay(100).then(() => {
+        set(['[data-hero-caption-description]', '[data-hero-caption-cta]'], {
+          opacity: '1'
+        })
+        const animation = revealText([...t.lines, '[data-hero-caption-cta]'], {
+          delay: stagger(100),
+          onComplete: () => t.revert()
+        })
+        ;(timeline.sync(animation, '<<+=200'), initHero())
+      }),
+      () => {}
+    )
+  )
+  textSplitter.resizeObserver.disconnect()
+
+  function initHero() {
+    if ($ageIsVerified.get()) runAnimation()
+    else {
+      const observer = new MutationObserver(mutations => {
+        mutations.forEach(m => {
+          const target = m.target
+          if (
+            target instanceof Element &&
+            target.classList.contains(ageConfig.AGE_VERIFICATION_DONE)
+          ) {
+            runAnimation()
+            observer.disconnect()
+          }
+        })
+      })
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class']
+      })
+    }
+  }
+
+  function runAnimation() {
+    timeline.play()
+  }
+</script>
+
+<section id="hero" class="relative z-1 h-dvh w-full bg-white c-hero">
+  <div
+    class="flex-container @container h-dvh w-full items-end justify-end bg-white"
+    data-hero-inner
+  >
+    <div
+      class="c-hero_logo absolute top-[20cqh] z-above place-self-center sm:hidden"
+      data-hero-logo
+    >
+      <Logo
+        data-scroll="true"
+        data-scroll-speed=".08"
+        aria-label="Logo"
+        className="c-logo -logotype-visible"
+      />
+    </div>
+    <h1
+      class="c-hero_title heading-xl flex-container z-above mb-[min(6cqh,10cqw)] w-full overflow-clip p-0 text-[9cqi] text-white max-sm:text-heading-lg"
+      data-hero-heading
+      data-scroll
+      data-scroll-speed=".1"
+      data-field="home_hero_title"
+      aria-label="Born From The Untouched Wilderness."
+    >
+      <span data-index="0" class="w-full block">Born From</span>
+      <span data-index="1" class="w-full block text-center"
+        >The <em>Untouched</em></span
+      >
+      <span data-index="2" class="w-full block text-right">Wilderness.</span>
+    </h1>
+    <div
+      class="flex-container z-above mb-fluid-md h-max w-full flex-row justify-between p-0"
+    >
+      <div
+        class="w-full max-w-[rem(220px)] min-w-[grid-space(2/12)]"
+        data-hero-player-video
+      >
+        <div class="flex aspect-219/123 w-full c-modal-video relative z-above">
+          <button
+            class="modal-hover-scale mono-xs w-full cursor-pointer text-white [--focus-offset:rem(-4)]"
+            data-hero-video-toggler
+            data-playback-id="BO58jM1GDXk2maV0001DF3EYWgcJ44E5IBujk01Y7Z2rdY"
+          >
+            <span
+              class="pointer-events-none relative flex h-full w-full overflow-clip rounded-md"
+            >
+              <span class="dark-cover relative h-full w-full">
+                <InlineVideo
+                  id="817255e3-9c7f-4358-a1db-71530e3f971a"
+                  className="group absolute inset-0 w-full"
+                >
+                  <MuxVideo
+                    playbackId="O3mIWCl768I01AJkU6rNGeUdqwfyFtpuHtv003N1lwRDY"
+                    poster="https://image.mux.com/O3mIWCl768I01AJkU6rNGeUdqwfyFtpuHtv003N1lwRDY/thumbnail.webp?width=700&height=430&fit_mode=smartcrop"
+                  />
+                </InlineVideo>
+              </span>
+              <span
+                class="absolute top-0 flex h-full w-full flex-col items-start justify-between p-2"
+              >
+                <span>Watch the film</span>
+                <span class="flex w-full justify-between">
+                  <span>(play)</span>
+                  <span class="text-right">2min 26s</span>
+                </span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div
+        class="mono-xs z-above flex w-full max-w-[rem(220px)] min-w-[grid-space(2/12)] flex-col justify-end gap-y-fluid-md text-white max-sm:gap-y-fluid-xs"
+      >
+        <p data-field="home_hero_description" data-hero-caption-description>
+          From the silence of Canada’s northern valleys, a clarity emerges.
+          Aupale is born from places where nature still decides the rules.
+        </p>
+        <Cta className="c-cta -variant-text">
+          <a
+            data-component="cta"
+            data-external="false"
+            data-no-swup="true"
+            href="/#philosophy"
+            class="c-cta-inner"
+            data-hero-caption-cta="true"
+          >
+            <span class="c-cta-content">Discover our story</span>
+          </a>
+        </Cta>
+      </div>
+    </div>
+    <div
+      data-hero-background-media
+      class="user-select-none touch-action-none dark-cover absolute top-0 left-0 h-full w-full overflow-clip"
+      aria-hidden="true"
+    >
+      <InlineVideo
+        id="80bd0e53-00c4-4f1e-979c-c9b714ba4b5b"
+        className="group absolute inset-0 w-full h-full object-cover"
+      >
+        <MuxVideo
+          playbackId="HwkzrbAkj9dcauukg68o9qi1J400Lw12t5025k5LeR58E"
+          poster="https://image.mux.com/HwkzrbAkj9dcauukg68o9qi1J400Lw12t5025k5LeR58E/thumbnail.webp?width=1920&height=1080&fit_mode=smartcrop"
+        />
+      </InlineVideo>
+    </div>
+  </div>
+</section>
+<VideoModal />
