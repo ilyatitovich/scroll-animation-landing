@@ -2,7 +2,7 @@
 
 High-performance landing page with complex scroll-driven animations, recreated from a real-world design to demonstrate advanced frontend engineering skills.
 
-[Live Demo](https://temp-vodka.vercel.app/)
+[Live Demo](https://scroll-animation-landing-psi.vercel.app/)
 
 ## Preview
 
