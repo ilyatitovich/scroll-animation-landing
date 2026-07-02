@@ -31,23 +31,23 @@ const { title, headerTheme = 'dark' } = Astro.props
 
     <style is:global>
       @font-face {
-        font-family: Martha-a6f99d8cc2cc3d04;
-        src: url('/fonts/4dca34597fc843da.woff2') format('woff2');
+        font-family: Martha;
+        src: url('/fonts/Martha-Regular.woff2') format('woff2');
         font-display: swap;
         font-weight: 400;
         font-style: normal;
       }
 
       @font-face {
-        font-family: Martha-a6f99d8cc2cc3d04;
-        src: url('/fonts/f536ef4a0dd0a096.woff2') format('woff2');
+        font-family: Martha;
+        src: url('/fonts/Martha-Bold.woff2') format('woff2');
         font-display: swap;
         font-weight: 700;
         font-style: normal;
       }
 
       @font-face {
-        font-family: 'Martha-a6f99d8cc2cc3d04 fallback: Arial';
+        font-family: 'Martha fallback: Arial';
         src: local('Arial');
         font-display: swap;
         font-weight: 400;
@@ -59,7 +59,7 @@ const { title, headerTheme = 'dark' } = Astro.props
       }
 
       @font-face {
-        font-family: 'Martha-a6f99d8cc2cc3d04 fallback: Arial';
+        font-family: 'Martha fallback: Arial';
         src: local('Arial');
         font-display: swap;
         font-weight: 700;
@@ -71,36 +71,34 @@ const { title, headerTheme = 'dark' } = Astro.props
       }
 
       :root {
-        --font-mono:
-          Martha-a6f99d8cc2cc3d04, 'Martha-a6f99d8cc2cc3d04 fallback: Arial',
-          sans-serif;
+        --font-mono: Martha, 'Martha fallback: Arial', sans-serif;
       }
     </style>
     <link
       rel="preload"
-      href="/fonts/4dca34597fc843da.woff2"
+      href="/fonts/Martha-Regular.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/f536ef4a0dd0a096.woff2"
+      href="/fonts/Martha-Bold.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <style is:global>
       @font-face {
-        font-family: HelveticaNowDisplay-a2f8c48b330dbb44;
-        src: url('/fonts/ef70c741b71c5edb.woff2') format('woff2');
+        font-family: HelveticaNowDisplay;
+        src: url('/fonts/HelveticaNowDisplay.woff2') format('woff2');
         font-display: swap;
         font-weight: 500;
         font-style: normal;
       }
 
       @font-face {
-        font-family: 'HelveticaNowDisplay-a2f8c48b330dbb44 fallback: Arial';
+        font-family: 'HelveticaNowDisplay fallback: Arial';
         src: local('Arial');
         font-display: swap;
         font-weight: 500;
@@ -113,28 +111,27 @@ const { title, headerTheme = 'dark' } = Astro.props
 
       :root {
         --font-sans:
-          HelveticaNowDisplay-a2f8c48b330dbb44,
-          'HelveticaNowDisplay-a2f8c48b330dbb44 fallback: Arial', sans-serif;
+          HelveticaNowDisplay, 'HelveticaNowDisplay fallback: Arial', sans-serif;
       }
     </style>
     <link
       rel="preload"
-      href="/fonts/ef70c741b71c5edb.woff2"
+      href="/fonts/HelveticaNowDisplay.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <style is:global>
       @font-face {
-        font-family: InstrumentSerif-20eeea0c6e7eec58;
-        src: url('/fonts/ad17b6dd6ed06a28.woff2') format('woff2');
+        font-family: InstrumentSerif;
+        src: url('/fonts/InstrumentSerif.woff2') format('woff2');
         font-display: swap;
         font-weight: 400;
         font-style: normal;
       }
 
       @font-face {
-        font-family: 'InstrumentSerif-20eeea0c6e7eec58 fallback: Times New Roman';
+        font-family: 'InstrumentSerif fallback: Times New Roman';
         src: local('Times New Roman');
         font-display: swap;
         font-weight: 400;
@@ -147,13 +144,12 @@ const { title, headerTheme = 'dark' } = Astro.props
 
       :root {
         --font-serif:
-          InstrumentSerif-20eeea0c6e7eec58,
-          'InstrumentSerif-20eeea0c6e7eec58 fallback: Times New Roman', serif;
+          InstrumentSerif, 'InstrumentSerif fallback: Times New Roman', serif;
       }
     </style>
     <link
       rel="preload"
-      href="/fonts/ad17b6dd6ed06a28.woff2"
+      href="/fonts/InstrumentSerif.woff2"
       as="font"
       type="font/woff2"
       crossorigin
